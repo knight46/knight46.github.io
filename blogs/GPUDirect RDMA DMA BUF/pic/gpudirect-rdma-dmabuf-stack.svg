@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1680" viewBox="0 0 1200 1680" role="img" aria-labelledby="title desc">
+  <title id="title">GPUDirect RDMA and DMA-BUF data and control paths</title>
+  <desc id="desc">Three vertical panels compare host staging, GPUDirect RDMA, and the DMA-BUF export attach map lifecycle. Blue is payload, orange is registration and mapping, green is completion and ownership handoff.</desc>
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <style>
+      .title { font: 700 50px "DejaVu Sans", Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 400 31px "DejaVu Sans", Arial, sans-serif; fill: #a8b5c7; }
+      .panelTitle { font: 700 40px "DejaVu Sans", Arial, sans-serif; fill: #f8fafc; }
+      .label { font: 700 35px "DejaVu Sans", Arial, sans-serif; fill: #f8fafc; }
+      .body { font: 400 31px "DejaVu Sans", Arial, sans-serif; fill: #dbe5f1; }
+      .small { font: 400 27px "DejaVu Sans", Arial, sans-serif; fill: #b5c2d3; }
+      .mono { font: 700 29px "DejaVu Sans Mono", monospace; fill: #e2e8f0; }
+      .data { fill: none; stroke: #60a5fa; stroke-width: 10; marker-end: url(#arrowBlue); }
+      .control { fill: none; stroke: #fb923c; stroke-width: 7; stroke-dasharray: 18 13; marker-end: url(#arrowOrange); }
+      .sync { fill: none; stroke: #34d399; stroke-width: 7; stroke-dasharray: 9 11; marker-end: url(#arrowGreen); }
+      .panel { fill: #111f33; stroke: #334155; stroke-width: 3; }
+      .node { fill: #17253a; stroke: #64748b; stroke-width: 3; }
+      .gpu { fill: #12352f; stroke: #34d399; stroke-width: 3; }
+      .nic { fill: #172554; stroke: #60a5fa; stroke-width: 3; }
+      .host { fill: #3b2a15; stroke: #fbbf24; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1680" fill="#081321"/>
+  <text x="60" y="72" class="title">GPUDirect RDMA × DMA-BUF</text>
+  <text x="60" y="122" class="subtitle">Separate payload, registration, and ownership handoff</text>
+
+  <!-- Panel backgrounds -->
+  <rect x="45" y="165" width="1110" height="395" rx="28" class="panel"/>
+  <rect x="45" y="590" width="1110" height="465" rx="28" class="panel"/>
+  <rect x="45" y="1085" width="1110" height="475" rx="28" class="panel"/>
+
+  <!-- Panel 1 connectors: behind nodes -->
+  <path d="M 350 382 L 505 382" class="data"/>
+  <path d="M 695 382 L 850 382" class="data"/>
+
+  <!-- Panel 2 connectors: behind nodes -->
+  <path d="M 380 823 L 805 823" class="data"/>
+  <path d="M 805 876 L 380 876" class="data"/>
+  <path d="M 430 765 C 410 765, 400 750, 380 750" class="control"/>
+  <path d="M 760 765 C 780 765, 785 750, 805 750" class="control"/>
+  <path d="M 900 921 C 760 1000, 430 1000, 295 921" class="sync"/>
+
+  <!-- Panel 3 connectors: behind nodes -->
+  <path d="M 265 1290 L 385 1290" class="control"/>
+  <path d="M 515 1290 L 635 1290" class="control"/>
+  <path d="M 765 1290 L 885 1290" class="control"/>
+  <path d="M 950 1365 C 910 1462, 330 1462, 250 1365" class="sync"/>
+
+  <!-- Panel 1 nodes and labels -->
+  <circle cx="88" cy="213" r="23" fill="#f59e0b"/>
+  <text x="80" y="225" class="label">1</text>
+  <text x="130" y="216" class="panelTitle">Traditional host staging</text>
+  <text x="130" y="260" class="body">Payload crosses PCIe twice and occupies CPU DRAM</text>
+
+  <rect x="95" y="320" width="255" height="130" rx="20" class="gpu"/>
+  <text x="150" y="372" class="label">GPU HBM</text>
+  <text x="130" y="417" class="small">producer buffer</text>
+
+  <rect x="505" y="320" width="190" height="130" rx="20" class="host"/>
+  <text x="542" y="372" class="label">Host</text>
+  <text x="526" y="417" class="small">bounce buffer</text>
+
+  <rect x="850" y="320" width="255" height="130" rx="20" class="nic"/>
+  <text x="925" y="372" class="label">NIC</text>
+  <text x="893" y="417" class="small">DMA + packetize</text>
+
+  <rect x="95" y="480" width="1010" height="48" rx="12" fill="#1c2a3e"/>
+  <text x="133" y="513" class="small">Extra copy · CPU DRAM traffic · intermediate buffer lifecycle</text>
+
+  <!-- Panel 2 nodes and labels -->
+  <circle cx="88" cy="638" r="23" fill="#2563eb"/>
+  <text x="80" y="650" class="label">2</text>
+  <text x="130" y="641" class="panelTitle">GPUDirect RDMA</text>
+  <text x="130" y="685" class="body">NIC DMA moves payload; CPU still manages the control plane</text>
+
+  <rect x="95" y="735" width="285" height="190" rx="22" class="gpu"/>
+  <text x="158" y="792" class="label">GPU HBM</text>
+  <text x="130" y="841" class="small">GPU virtual address</text>
+  <text x="130" y="884" class="small">pinned address range</text>
+
+  <rect x="805" y="735" width="300" height="190" rx="22" class="nic"/>
+  <text x="916" y="792" class="label">NIC</text>
+  <text x="845" y="841" class="small">DMA / I/O address</text>
+  <text x="845" y="884" class="small">RDMA memory region</text>
+
+  <rect x="430" y="715" width="330" height="96" rx="18" fill="#3b2a15" stroke="#fb923c" stroke-width="3"/>
+  <text x="482" y="755" class="label">pin · map · register</text>
+  <text x="494" y="793" class="small">CPU + GPU/RDMA drivers</text>
+
+  <rect x="430" y="875" width="330" height="96" rx="18" fill="#10352f" stroke="#34d399" stroke-width="3"/>
+  <text x="475" y="915" class="label">completion · handoff</text>
+  <text x="483" y="953" class="small">network + CUDA ordering</text>
+
+  <rect x="95" y="990" width="1010" height="42" rx="11" fill="#1c2a3e"/>
+  <text x="195" y="1019" class="small">Direct payload does not mean zero CPU work or zero setup cost</text>
+
+  <!-- Panel 3 nodes and labels -->
+  <circle cx="88" cy="1133" r="23" fill="#059669"/>
+  <text x="80" y="1145" class="label">3</text>
+  <text x="130" y="1136" class="panelTitle">DMA-BUF object lifecycle</text>
+  <text x="130" y="1180" class="body">A common Linux sharing contract; topology constraints remain</text>
+
+  <rect x="95" y="1230" width="170" height="135" rx="19" class="gpu"/>
+  <text x="126" y="1281" class="label">Export</text>
+  <text x="118" y="1325" class="small">GPU allocation</text>
+
+  <rect x="385" y="1230" width="130" height="135" rx="19" class="host"/>
+  <text x="423" y="1281" class="label">fd</text>
+  <text x="406" y="1325" class="small">handle</text>
+
+  <rect x="635" y="1230" width="130" height="135" rx="19" class="node"/>
+  <text x="656" y="1281" class="label">Attach</text>
+  <text x="653" y="1325" class="small">importer</text>
+
+  <rect x="885" y="1230" width="220" height="135" rx="19" class="nic"/>
+  <text x="927" y="1281" class="label">DMA map</text>
+  <text x="918" y="1325" class="small">NIC address space</text>
+
+  <rect x="95" y="1415" width="1010" height="92" rx="18" fill="#10352f" stroke="#34d399" stroke-width="3"/>
+  <text x="148" y="1453" class="label">Fence / completion → unmap → detach → close</text>
+  <text x="183" y="1492" class="small">The object and mapping must outlive every in-flight device access</text>
+
+  <!-- Legend -->
+  <path d="M 85 1615 L 165 1615" class="data"/>
+  <text x="185" y="1626" class="small">payload</text>
+  <path d="M 385 1615 L 465 1615" class="control"/>
+  <text x="485" y="1626" class="small">registration / mapping</text>
+  <path d="M 795 1615 L 875 1615" class="sync"/>
+  <text x="895" y="1626" class="small">completion / handoff</text>
+  <text x="60" y="1666" class="small">Original diagram · NVIDIA GPUDirect RDMA + CUDA VMM + Linux DMA-BUF</text>
+</svg>

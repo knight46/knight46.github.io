@@ -5,7 +5,15 @@
         <link>https://knight46.github.io/</link>
         <description>高性能计算、GPU 系统、深度学习系统和相关研究笔记。</description>
         <language>zh-CN</language>
-        <lastBuildDate>Fri, 20 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <item>
+            <title>GPUDirect RDMA 与 DMA-BUF：GPU 显存如何绕过 CPU 直达网卡</title>
+            <link>https://knight46.github.io/blog.html?slug=GPUDirect%20RDMA%20DMA%20BUF</link>
+            <guid>https://knight46.github.io/blog.html?slug=GPUDirect%20RDMA%20DMA%20BUF</guid>
+            <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+            <description>从数据面、注册控制面、DMA-BUF 生命周期、PCIe 拓扑与同步语义出发，解释 GPUDirect RDMA 如何让网卡直接 DMA GPU 显存，并给出 NCCL、UCX 与 CUDA-aware MPI 的验证和调优流程。</description>
+            <category>HPC / GPU 网络</category><category>HPC</category><category>CUDA</category><category>GPUDirect RDMA</category><category>DMA-BUF</category><category>RDMA</category><category>NCCL</category><category>UCX</category><category>GPU Networking</category>
+        </item>
         <item>
             <title>SET：用 Stream-Event 触发调度填平 CUDA Graph 的 Kernel Gap</title>
             <link>https://knight46.github.io/blog.html?slug=SET%20CUDA%20Graph%20Pipeline%20Scheduling</link>
