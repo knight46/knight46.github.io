@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">CUPTI Range Profiling workflow and replay loop</title>
+  <desc id="desc">Host-side metric planning creates a config image. The target session collects one or more replay passes into a counter data image, which the host evaluates by range.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowReplay" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#F97316"/>
+    </marker>
+    <style>
+      .font { font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif; }
+      .panel-title { font-size: 48px; font-weight: 700; }
+      .node-title { font-size: 48px; font-weight: 700; }
+      .node-sub { font-size: 38px; font-weight: 500; }
+      .small { font-size: 30px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+  <text x="800" y="68" text-anchor="middle" class="font" font-size="54" font-weight="700" fill="#0F172A">CUPTI Range Profiling</text>
+  <text x="800" y="112" text-anchor="middle" class="font" font-size="36" fill="#475569">plan metrics → collect replay passes → evaluate each range</text>
+
+  <!-- Connectors are drawn before nodes so no line crosses text. -->
+  <path d="M245 292 V354 M245 482 V544" fill="none" stroke="#64748B" stroke-width="6" marker-end="url(#arrow)"/>
+  <path d="M474 420 H610" fill="none" stroke="#64748B" stroke-width="6" marker-end="url(#arrow)"/>
+  <path d="M934 420 H1068" fill="none" stroke="#64748B" stroke-width="6" marker-end="url(#arrow)"/>
+  <path d="M1336 348 V410 M1336 526 V588" fill="none" stroke="#64748B" stroke-width="6" marker-end="url(#arrow)"/>
+  <path d="M1068 672 H934" fill="none" stroke="#64748B" stroke-width="6" marker-end="url(#arrow)"/>
+  <path d="M610 672 H474" fill="none" stroke="#64748B" stroke-width="6" marker-end="url(#arrow)"/>
+  <path d="M1482 650 C1562 650 1562 260 1468 260" fill="none" stroke="#F97316" stroke-width="8" marker-end="url(#arrowReplay)"/>
+
+  <!-- Host panel -->
+  <rect x="36" y="148" width="438" height="594" rx="28" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+  <text x="255" y="208" text-anchor="middle" class="font panel-title" fill="#075985">HOST</text>
+
+  <rect x="74" y="236" width="342" height="112" rx="20" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>
+  <text x="245" y="280" text-anchor="middle" class="font node-title" fill="#0F172A">ENUMERATE</text>
+  <text x="245" y="320" text-anchor="middle" class="font node-sub" fill="#475569">metric + suffix</text>
+
+  <rect x="74" y="370" width="342" height="112" rx="20" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>
+  <text x="245" y="414" text-anchor="middle" class="font node-title" fill="#0F172A">CONFIGURE</text>
+  <text x="245" y="454" text-anchor="middle" class="font node-sub" fill="#475569">schedule passes</text>
+
+  <rect x="74" y="560" width="342" height="130" rx="20" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>
+  <text x="245" y="610" text-anchor="middle" class="font node-title" fill="#0F172A">EVALUATE</text>
+  <text x="245" y="650" text-anchor="middle" class="font node-sub" fill="#475569">value by range</text>
+
+  <!-- Data images -->
+  <rect x="610" y="318" width="324" height="200" rx="28" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+  <text x="772" y="388" text-anchor="middle" class="font node-title" fill="#92400E">CONFIG</text>
+  <text x="772" y="438" text-anchor="middle" class="font node-title" fill="#92400E">IMAGE</text>
+  <text x="772" y="480" text-anchor="middle" class="font small" fill="#78350F">what to collect</text>
+
+  <rect x="610" y="574" width="324" height="196" rx="28" fill="#FDE68A" stroke="#D97706" stroke-width="4"/>
+  <text x="772" y="642" text-anchor="middle" class="font node-title" fill="#92400E">COUNTER</text>
+  <text x="772" y="692" text-anchor="middle" class="font node-title" fill="#92400E">DATA</text>
+  <text x="772" y="734" text-anchor="middle" class="font small" fill="#78350F">measured ranges</text>
+
+  <!-- Target panel -->
+  <rect x="1068" y="148" width="414" height="594" rx="28" fill="#DCFCE7" stroke="#16A34A" stroke-width="4"/>
+  <text x="1275" y="208" text-anchor="middle" class="font panel-title" fill="#166534">TARGET</text>
+
+  <rect x="1108" y="236" width="328" height="112" rx="20" fill="#FFFFFF" stroke="#4ADE80" stroke-width="4"/>
+  <text x="1272" y="280" text-anchor="middle" class="font node-title" fill="#0F172A">ENABLE</text>
+  <text x="1272" y="320" text-anchor="middle" class="font node-sub" fill="#475569">set config</text>
+
+  <rect x="1108" y="410" width="328" height="116" rx="20" fill="#FFFFFF" stroke="#4ADE80" stroke-width="4"/>
+  <text x="1272" y="455" text-anchor="middle" class="font node-title" fill="#0F172A">RANGE</text>
+  <text x="1272" y="497" text-anchor="middle" class="font node-sub" fill="#475569">Auto or User</text>
+
+  <rect x="1108" y="588" width="328" height="112" rx="20" fill="#FFFFFF" stroke="#4ADE80" stroke-width="4"/>
+  <text x="1272" y="632" text-anchor="middle" class="font node-title" fill="#0F172A">STOP</text>
+  <text x="1272" y="672" text-anchor="middle" class="font node-sub" fill="#475569">decode data</text>
+
+  <text x="1275" y="782" text-anchor="middle" class="font" font-size="34" font-weight="700" fill="#C2410C">REPLAY UNTIL ALL PASSES</text>
+
+  <!-- Cost model -->
+  <rect x="36" y="794" width="1446" height="78" rx="24" fill="#0F172A"/>
+  <text x="759" y="844" text-anchor="middle" class="font" font-size="40" font-weight="600" fill="#F8FAFC">cost ≈ setup + passes × range work + state restore + decode</text>
+</svg>

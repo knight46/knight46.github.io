@@ -5,7 +5,15 @@
         <link>https://knight46.github.io/</link>
         <description>高性能计算、GPU 系统、深度学习系统和相关研究笔记。</description>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 27 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <item>
+            <title>CUPTI Range Profiling：从指标调度、Replay 到可复现的 CUDA 性能测量</title>
+            <link>https://knight46.github.io/blog.html?slug=CUPTI%20Range%20Profiling</link>
+            <guid>https://knight46.github.io/blog.html?slug=CUPTI%20Range%20Profiling</guid>
+            <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+            <description>系统拆解 CUPTI Range Profiling 的指标枚举与调度、Config/Counter Data Image、Auto/User Range、三种 Replay 模式，以及控制测量开销和复现误差的工程方法。</description>
+            <category>CUDA</category><category>CUDA</category><category>CUPTI</category><category>Range Profiling</category><category>Nsight Compute</category><category>GPU Performance</category><category>Replay</category>
+        </item>
         <item>
             <title>GPUDirect RDMA 与 DMA-BUF：GPU 显存如何绕过 CPU 直达网卡</title>
             <link>https://knight46.github.io/blog.html?slug=GPUDirect%20RDMA%20DMA%20BUF</link>
