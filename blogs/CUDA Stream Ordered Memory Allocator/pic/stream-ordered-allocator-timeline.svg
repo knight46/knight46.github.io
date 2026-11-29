@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Traditional allocation and stream-ordered allocator timeline</title>
+  <desc id="desc">The upper panel shows a traditional free exposing a global wait. The lower panel shows allocation, cross-stream event dependencies, use, free, and pool reuse.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{font:700 38px system-ui,sans-serif;fill:#0f172a}.subtitle{font:700 29px system-ui,sans-serif;fill:#0f172a}.label{font:650 27px system-ui,sans-serif;fill:#172033}.note{font:550 23px system-ui,sans-serif;fill:#475569}.lane{stroke:#94a3b8;stroke-width:3}.alloc{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.work{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.free{fill:#ffedd5;stroke:#ea580c;stroke-width:2}.wait{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.reuse{fill:#ccfbf1;stroke:#0f766e;stroke-width:2}.event{fill:#7c3aed;stroke:#5b21b6;stroke-width:2}.edge{fill:none;stroke:#475569;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#7c3aed;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="760"/>
+  <text class="title" x="42" y="52">Pointer lifetime on the CUDA timeline</text>
+  <rect class="panel" x="36" y="78" width="928" height="270" rx="18"/>
+  <text class="subtitle" x="64" y="121">Traditional: free can expose a device-wide wait</text>
+  <text class="label" x="64" y="187">Stream A</text><text class="label" x="64" y="272">Stream B</text>
+  <line class="lane" x1="190" y1="178" x2="920" y2="178"/><line class="lane" x1="190" y1="263" x2="920" y2="263"/>
+  <rect class="alloc" x="205" y="150" width="125" height="56" rx="10"/><text class="label" x="223" y="187">malloc</text>
+  <rect class="work" x="346" y="150" width="155" height="56" rx="10"/><text class="label" x="366" y="187">kernel A</text>
+  <rect class="free" x="517" y="150" width="110" height="56" rx="10"/><text class="label" x="540" y="187">free</text>
+  <rect class="wait" x="627" y="150" width="190" height="56" rx="10"/><text class="label" x="650" y="187">global wait</text>
+  <rect class="work" x="305" y="235" width="385" height="56" rx="10"/><text class="label" x="394" y="272">parallel kernel B</text>
+  <line x1="627" y1="135" x2="627" y2="310" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 6"/>
+  <text class="note" x="720" y="326" text-anchor="middle">Host work stalls here</text>
+  <rect class="panel" x="36" y="374" width="928" height="344" rx="18"/>
+  <text class="subtitle" x="64" y="417">Stream ordered: close every cross-stream dependency</text>
+  <text class="label" x="64" y="492">Stream A</text><text class="label" x="64" y="606">Stream B</text>
+  <line class="lane" x1="190" y1="483" x2="920" y2="483"/><line class="lane" x1="190" y1="597" x2="920" y2="597"/>
+  <rect class="alloc" x="205" y="455" width="145" height="56" rx="10"/><text class="label" x="220" y="492">allocAsync</text>
+  <circle class="event" cx="385" cy="483" r="13"/><text class="note" x="385" y="447" text-anchor="middle">ready</text>
+  <path class="dash" d="M385 503 C385 538 415 550 442 573"/><text class="note" x="425" y="542">wait</text>
+  <rect class="work" x="442" y="569" width="190" height="56" rx="10"/><text class="label" x="472" y="606">use pointer</text>
+  <circle class="event" cx="668" cy="597" r="13"/><text class="note" x="668" y="650" text-anchor="middle">done</text>
+  <path class="dash" d="M668 577 C668 540 698 525 724 504"/><text class="note" x="701" y="550">wait</text>
+  <rect class="free" x="724" y="455" width="155" height="56" rx="10"/><text class="label" x="740" y="492">freeAsync</text>
+  <path class="edge" d="M802 518 C825 557 842 606 850 651"/>
+  <rect class="reuse" x="770" y="657" width="170" height="48" rx="10"/><text class="label" x="790" y="689">pool reuse</text>
+  <path d="M205 682 L205 665 L735 665 L735 682" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text class="note" x="470" y="707" text-anchor="middle">valid lifetime: allocation → all uses → free</text>
+</svg>
