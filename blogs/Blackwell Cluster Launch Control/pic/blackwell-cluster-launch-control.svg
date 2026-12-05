@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+  <title id="title">固定工作、固定 worker 与 Blackwell Cluster Launch Control 调度对比</title>
+  <desc id="desc">三段纵向示意图。第一段每个逻辑任务对应一个 CTA 并重复 prologue。第二段固定数量常驻 worker 通过静态步进处理任务。第三段运行中的 CTA 请求硬件调度器取消 pending CTA，返回 blockIdx 后复用 prologue 继续执行。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 3; }
+      .title { font: 700 48px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 32px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .panel-title { font: 700 38px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .label { font: 600 32px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #1e293b; }
+      .small { font: 500 30px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #334155; }
+      .tiny { font: 500 27px "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .white { fill: #ffffff; }
+      .blue { fill: #dbeafe; stroke: #2563eb; stroke-width: 3; }
+      .purple { fill: #ede9fe; stroke: #7c3aed; stroke-width: 3; }
+      .teal { fill: #ccfbf1; stroke: #0f766e; stroke-width: 3; }
+      .orange { fill: #ffedd5; stroke: #ea580c; stroke-width: 3; }
+      .pending { fill: #f1f5f9; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 9 7; }
+      .line-blue { fill: none; stroke: #2563eb; stroke-width: 5; }
+      .line-purple { fill: none; stroke: #7c3aed; stroke-width: 5; }
+      .line-teal { fill: none; stroke: #0f766e; stroke-width: 6; }
+      .line-orange { fill: none; stroke: #ea580c; stroke-width: 6; }
+      .divider { stroke: #e2e8f0; stroke-width: 2; }
+    </style>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="1500"/>
+  <text class="title" x="600" y="62" text-anchor="middle">三种 CUDA Grid 调度方式</text>
+  <text class="subtitle" x="600" y="108" text-anchor="middle">逻辑任务相同，prologue 复用与硬件可见性不同</text>
+
+  <!-- Panel 1 -->
+  <rect class="panel" x="45" y="145" width="1110" height="390" rx="24"/>
+  <text class="panel-title" x="85" y="202">A · 固定每个 Block 的工作量</text>
+  <text class="small" x="85" y="244">每个逻辑任务都是独立 CTA；硬件自然均衡，但重复初始化</text>
+
+  <path class="line-blue" d="M162 357 V405" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M337 357 V405" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M512 357 V405" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M687 357 V405" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M862 357 V405" marker-end="url(#arrow-blue)"/>
+  <path class="line-blue" d="M1037 357 V405" marker-end="url(#arrow-blue)"/>
+
+  <g aria-label="logical CTA queue">
+    <rect class="blue" x="90" y="280" width="145" height="72" rx="12"/>
+    <rect class="blue" x="265" y="280" width="145" height="72" rx="12"/>
+    <rect class="blue" x="440" y="280" width="145" height="72" rx="12"/>
+    <rect class="blue" x="615" y="280" width="145" height="72" rx="12"/>
+    <rect class="blue" x="790" y="280" width="145" height="72" rx="12"/>
+    <rect class="blue" x="965" y="280" width="145" height="72" rx="12"/>
+    <text class="label" x="162" y="326" text-anchor="middle">CTA 0</text>
+    <text class="label" x="337" y="326" text-anchor="middle">CTA 1</text>
+    <text class="label" x="512" y="326" text-anchor="middle">CTA 2</text>
+    <text class="label" x="687" y="326" text-anchor="middle">CTA 3</text>
+    <text class="label" x="862" y="326" text-anchor="middle">CTA 4</text>
+    <text class="label" x="1037" y="326" text-anchor="middle">CTA 5</text>
+  </g>
+
+  <rect x="90" y="420" width="1020" height="77" rx="15" fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5"/>
+  <text class="label" x="600" y="455" text-anchor="middle">每个 CTA：prologue → compute(blockIdx) → exit</text>
+  <text class="tiny" x="600" y="485" text-anchor="middle">优点：负载均衡、可为高优先级 kernel 让出后续调度槽位</text>
+
+  <!-- Panel 2 -->
+  <rect class="panel" x="45" y="565" width="1110" height="390" rx="24"/>
+  <text class="panel-title" x="85" y="622">B · 固定 Block 数量的 Persistent Worker</text>
+  <text class="small" x="85" y="664">少量常驻 CTA 复用 prologue；静态 stride 可能把长尾固定给某个 worker</text>
+
+  <g aria-label="persistent workers">
+    <rect class="purple" x="95" y="715" width="265" height="120" rx="18"/>
+    <rect class="purple" x="467" y="715" width="265" height="120" rx="18"/>
+    <rect class="purple" x="840" y="715" width="265" height="120" rx="18"/>
+    <text class="label" x="227" y="760" text-anchor="middle">Worker CTA 0</text>
+    <text class="tiny" x="227" y="801" text-anchor="middle">0 → 3 → 6</text>
+    <text class="label" x="599" y="760" text-anchor="middle">Worker CTA 1</text>
+    <text class="tiny" x="599" y="801" text-anchor="middle">1 → 4 → 7</text>
+    <text class="label" x="972" y="760" text-anchor="middle">Worker CTA 2</text>
+    <text class="tiny" x="972" y="801" text-anchor="middle">2 → 5 → 8</text>
+  </g>
+
+  <rect x="95" y="865" width="1010" height="55" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text class="tiny" x="600" y="900" text-anchor="middle">prologue 只执行一次 · logical += P · worker 持续驻留</text>
+
+  <!-- Panel 3 -->
+  <rect class="panel" x="45" y="985" width="1110" height="465" rx="24"/>
+  <text class="panel-title" x="85" y="1042">C · Blackwell Cluster Launch Control</text>
+  <text class="small" x="85" y="1084">运行 CTA 向硬件取消 pending CTA；成功后取得原 blockIdx 并继续</text>
+
+  <path class="line-orange" d="M435 1170 H575" marker-end="url(#arrow-orange)"/>
+  <path class="line-teal" d="M605 1303 H465" marker-end="url(#arrow-teal)"/>
+
+  <rect class="teal" x="85" y="1120" width="350" height="205" rx="20"/>
+  <text class="label" x="260" y="1165" text-anchor="middle">Running CTA</text>
+  <line class="divider" x1="120" y1="1183" x2="400" y2="1183"/>
+  <text class="small" x="260" y="1227" text-anchor="middle">prologue：只做一次</text>
+  <text class="small" x="260" y="1274" text-anchor="middle">compute(current blockIdx)</text>
+
+  <rect x="605" y="1110" width="500" height="245" rx="20" fill="#fff7ed" stroke="#fb923c" stroke-width="3"/>
+  <text class="label" x="855" y="1153" text-anchor="middle">Hardware Scheduler</text>
+  <text class="tiny" x="855" y="1188" text-anchor="middle">尚未启动的逻辑工作</text>
+
+  <rect class="pending" x="650" y="1215" width="125" height="75" rx="12"/>
+  <rect class="orange" x="792" y="1215" width="125" height="75" rx="12"/>
+  <rect class="pending" x="934" y="1215" width="125" height="75" rx="12"/>
+  <text class="small" x="712" y="1262" text-anchor="middle">CTA 7</text>
+  <text class="small" x="854" y="1262" text-anchor="middle">CTA 8</text>
+  <text class="small" x="996" y="1262" text-anchor="middle">CTA 9</text>
+  <text class="tiny" x="854" y="1324" text-anchor="middle">CTA 8：取消成功</text>
+
+  <text class="tiny" x="505" y="1148" text-anchor="middle">try_cancel</text>
+
+  <text class="tiny" x="535" y="1340" text-anchor="middle">返回 blockIdx = 8</text>
+
+  <rect x="85" y="1380" width="1020" height="52" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>
+  <text class="small" x="595" y="1416" text-anchor="middle">下一轮：current blockIdx ← 8；同一 CTA 复用 prologue</text>
+
+  <text class="tiny" x="85" y="1482">本站原创示意图 · 机制依据 NVIDIA CUDA Programming Guide / PTX ISA</text>
+</svg>
