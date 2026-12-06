@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1350" viewBox="0 0 1000 1350" role="img" aria-labelledby="title desc">
+  <title id="title">Logical to physical memory synchronization domain mapping</title>
+  <desc id="desc">Compute kernels select the logical default domain and NCCL communication kernels select the logical remote domain. An application-controlled map sends them to Hopper physical domains zero and one. Hopper exposes four physical domains; pre-Hopper devices report one, so both logical domains converge on physical domain zero.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#EA580C"/>
+    </marker>
+    <style>
+      .font { font-family: "DejaVu Sans", Arial, sans-serif; }
+      .title { font-size: 44px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 28px; font-weight: 500; fill: #475569; }
+      .layer { font-size: 27px; font-weight: 700; fill: #475569; letter-spacing: 1px; }
+      .node-title { font-size: 31px; font-weight: 700; fill: #0F172A; }
+      .node-sub { font-size: 25px; font-weight: 500; fill: #334155; }
+      .small { font-size: 23px; font-weight: 600; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="1350" fill="#F8FAFC"/>
+  <text x="500" y="66" text-anchor="middle" class="font title">Logical → Physical Domains</text>
+  <text x="500" y="108" text-anchor="middle" class="font subtitle">libraries tag semantics · applications own the map</text>
+
+  <!-- Connectors are behind nodes and labels. -->
+  <path d="M220 355 V455 H400 V505" fill="none" stroke="#2563EB" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <path d="M500 355 V420 H720 V505" fill="none" stroke="#EA580C" stroke-width="6" marker-end="url(#arrow-orange)"/>
+  <path d="M780 355 H925 V665 H850 V700" fill="none" stroke="#64748B" stroke-width="5" stroke-dasharray="12 10" marker-end="url(#arrow)"/>
+
+  <path d="M280 625 V700" fill="none" stroke="#2563EB" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <path d="M720 625 V700" fill="none" stroke="#EA580C" stroke-width="6" marker-end="url(#arrow-orange)"/>
+
+  <path d="M340 815 V865 H158 V920" fill="none" stroke="#2563EB" stroke-width="6" marker-end="url(#arrow-blue)"/>
+  <path d="M660 815 V865 H388 V920" fill="none" stroke="#EA580C" stroke-width="6" marker-end="url(#arrow-orange)"/>
+
+  <!-- Software layer -->
+  <rect x="45" y="145" width="910" height="285" rx="30" fill="#F1F5F9" stroke="#64748B" stroke-width="3"/>
+  <text x="80" y="190" class="font layer">APPLICATION / LIBRARY</text>
+
+  <rect x="80" y="225" width="280" height="130" rx="22" fill="#DBEAFE" stroke="#2563EB" stroke-width="4"/>
+  <text x="220" y="275" text-anchor="middle" class="font node-title">COMPUTE</text>
+  <text x="220" y="318" text-anchor="middle" class="font node-sub">keeps default tag</text>
+
+  <rect x="360" y="225" width="280" height="130" rx="22" fill="#FFEDD5" stroke="#EA580C" stroke-width="4"/>
+  <text x="500" y="275" text-anchor="middle" class="font node-title">NCCL 2.16+</text>
+  <text x="500" y="318" text-anchor="middle" class="font node-sub">selects remote</text>
+
+  <rect x="640" y="225" width="280" height="130" rx="22" fill="#E2E8F0" stroke="#64748B" stroke-width="4"/>
+  <text x="780" y="275" text-anchor="middle" class="font node-title">FRAMEWORK</text>
+  <text x="780" y="318" text-anchor="middle" class="font node-sub">sets domain map</text>
+
+  <!-- Logical domains -->
+  <rect x="100" y="505" width="360" height="120" rx="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="4"/>
+  <text x="280" y="554" text-anchor="middle" class="font node-title">DEFAULT</text>
+  <text x="280" y="597" text-anchor="middle" class="font node-sub">semantic compute tag</text>
+
+  <rect x="540" y="505" width="360" height="120" rx="24" fill="#FFEDD5" stroke="#EA580C" stroke-width="4"/>
+  <text x="720" y="554" text-anchor="middle" class="font node-title">REMOTE</text>
+  <text x="720" y="597" text-anchor="middle" class="font node-sub">semantic remote tag</text>
+
+  <!-- Mapping -->
+  <rect x="120" y="700" width="760" height="115" rx="24" fill="#EDE9FE" stroke="#7C3AED" stroke-width="4"/>
+  <text x="500" y="747" text-anchor="middle" class="font node-title">MemSyncDomainMap</text>
+  <text x="500" y="788" text-anchor="middle" class="font node-sub">default → 0 · remote → 1 (Hopper default)</text>
+
+  <!-- Physical domains -->
+  <text x="520" y="890" class="font layer">HOPPER PHYSICAL DOMAINS</text>
+
+  <rect x="55" y="920" width="205" height="150" rx="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="4"/>
+  <text x="158" y="980" text-anchor="middle" class="font node-title">DOMAIN 0</text>
+  <text x="158" y="1023" text-anchor="middle" class="font node-sub">compute</text>
+
+  <rect x="285" y="920" width="205" height="150" rx="24" fill="#FFEDD5" stroke="#EA580C" stroke-width="4"/>
+  <text x="388" y="980" text-anchor="middle" class="font node-title">DOMAIN 1</text>
+  <text x="388" y="1023" text-anchor="middle" class="font node-sub">remote</text>
+
+  <rect x="515" y="920" width="205" height="150" rx="24" fill="#E2E8F0" stroke="#64748B" stroke-width="4"/>
+  <text x="618" y="980" text-anchor="middle" class="font node-title">DOMAIN 2</text>
+  <text x="618" y="1023" text-anchor="middle" class="font node-sub">available</text>
+
+  <rect x="745" y="920" width="205" height="150" rx="24" fill="#E2E8F0" stroke="#64748B" stroke-width="4"/>
+  <text x="848" y="980" text-anchor="middle" class="font node-title">DOMAIN 3</text>
+  <text x="848" y="1023" text-anchor="middle" class="font node-sub">available</text>
+
+  <!-- Portable fallback -->
+  <rect x="45" y="1100" width="910" height="215" rx="30" fill="#FFF7ED" stroke="#F59E0B" stroke-width="3"/>
+  <text x="80" y="1145" class="font layer" fill="#B45309">PRE-HOPPER PORTABLE FALLBACK</text>
+
+  <rect x="180" y="1175" width="640" height="95" rx="22" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+  <text x="500" y="1217" text-anchor="middle" class="font node-title">ONE PHYSICAL DOMAIN: 0</text>
+  <text x="500" y="1255" text-anchor="middle" class="font node-sub">both logical tags converge · no isolation</text>
+</svg>

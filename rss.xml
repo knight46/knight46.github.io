@@ -5,7 +5,15 @@
         <link>https://knight46.github.io/</link>
         <description>高性能计算、GPU 系统、深度学习系统和相关研究笔记。</description>
         <language>zh-CN</language>
-        <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <item>
+            <title>CUDA Memory Synchronization Domains：隔离通信流量，缩短 Hopper 上的 Fence 等待</title>
+            <link>https://knight46.github.io/blog.html?slug=CUDA%20Memory%20Synchronization%20Domains</link>
+            <guid>https://knight46.github.io/blog.html?slug=CUDA%20Memory%20Synchronization%20Domains</guid>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+            <description>从 fence cumulativity 与 interference 出发，解释 Hopper Memory Synchronization Domains 的语义、逻辑域到物理域的映射、CUDA Runtime 与 NCCL 2.16+ 的用法，并给出性能模型、实验流程和正确性检查表。</description>
+            <category>CUDA 高性能计算</category><category>CUDA</category><category>Hopper</category><category>Memory Model</category><category>NCCL</category><category>HPC</category>
+        </item>
         <item>
             <title>Blackwell Cluster Launch Control：让 CUDA Block 在硬件调度器里工作窃取</title>
             <link>https://knight46.github.io/blog.html?slug=Blackwell%20Cluster%20Launch%20Control</link>
