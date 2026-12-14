@@ -5,7 +5,15 @@
         <link>https://knight46.github.io/</link>
         <description>高性能计算、GPU 系统、深度学习系统和相关研究笔记。</description>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <item>
+            <title>NVLink SHARP 与 NCCL NVLS：把节点内 AllReduce 的规约搬进 NVSwitch</title>
+            <link>https://knight46.github.io/blog.html?slug=NCCL%20NVLS%20NVLink%20SHARP</link>
+            <guid>https://knight46.github.io/blog.html?slug=NCCL%20NVLS%20NVLink%20SHARP</guid>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+            <description>从 CUDA multicast object、PTX multimem 指令、NVSwitch SHARP 与 NCCL NVLS transport 的联合数据路径出发，解释 NVLS 如何减少节点内 AllReduce 的重复搬运，并给出性能模型、验证流程与故障检查表。</description>
+            <category>HPC</category><category>HPC</category><category>GPU Communication</category><category>NCCL</category><category>NVLink</category><category>NVSwitch</category><category>AllReduce</category><category>Distributed Training</category>
+        </item>
         <item>
             <title>CUDA Memory Synchronization Domains：隔离通信流量，缩短 Hopper 上的 Fence 等待</title>
             <link>https://knight46.github.io/blog.html?slug=CUDA%20Memory%20Synchronization%20Domains</link>

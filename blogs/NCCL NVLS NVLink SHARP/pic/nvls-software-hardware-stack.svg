@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="900" viewBox="0 0 1000 900" role="img" aria-labelledby="title desc">
+  <title id="title">NCCL NVLS 软件与硬件栈</title>
+  <desc id="desc">从 NCCL collective selector、NVLS transport、CUDA multicast VA 和 PTX multimem 到 NVLink NVSwitch SHARP 的四层架构，并展示回退路径和验证观测点。</desc>
+  <defs>
+    <marker id="arrow-main" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-fallback" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-observe" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { fill: #0f172a; font: 700 34px Arial, sans-serif; }
+      .layer-title { fill: #172033; font: 700 26px Arial, sans-serif; }
+      .body { fill: #334155; font: 20px Arial, sans-serif; }
+      .small { fill: #475569; font: 17px Arial, sans-serif; }
+      .main-edge { fill: none; stroke: #2563eb; stroke-width: 4; marker-end: url(#arrow-main); }
+      .fallback-edge { fill: none; stroke: #dc2626; stroke-width: 3; stroke-dasharray: 8 6; marker-end: url(#arrow-fallback); }
+      .observe-edge { fill: none; stroke: #64748b; stroke-width: 2.5; stroke-dasharray: 6 6; marker-end: url(#arrow-observe); }
+      .selector { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+      .transport { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 2.5; }
+      .address { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.5; }
+      .isa { fill: #fef3c7; stroke: #b45309; stroke-width: 2.5; }
+      .hardware { fill: #ffedd5; stroke: #c2410c; stroke-width: 2.5; }
+      .side { fill: #f8fafc; stroke: #64748b; stroke-width: 2; }
+      .risk { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; }
+      .chip { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1000" height="900"/>
+  <text x="500" y="54" text-anchor="middle" class="title">NCCL NVLS: from algorithm selection to NVSwitch reduction</text>
+
+  <!-- Connectors are drawn before nodes. -->
+  <path d="M390 238 L390 285" class="main-edge"/>
+  <path d="M390 398 L390 438" class="main-edge"/>
+  <path d="M390 582 L390 625" class="main-edge"/>
+  <path d="M710 170 C754 170 752 226 775 226" class="fallback-edge"/>
+  <path d="M710 344 C756 344 750 492 775 492" class="observe-edge"/>
+  <path d="M710 510 C742 510 746 532 775 532" class="observe-edge"/>
+  <path d="M710 684 C754 684 750 572 775 572" class="observe-edge"/>
+
+  <!-- Main stack. -->
+  <rect x="70" y="116" width="640" height="122" rx="16" class="selector"/>
+  <text x="102" y="156" class="layer-title">1　NCCL collective selector</text>
+  <text x="102" y="191" class="body">Auto tuning: Ring / Tree / NVLS / NVLSTree</text>
+  <rect x="510" y="146" width="166" height="56" rx="10" class="chip"/>
+  <text x="593" y="171" text-anchor="middle" class="small">topology · message size</text>
+  <text x="593" y="193" text-anchor="middle" class="small">version · buffer conditions</text>
+
+  <rect x="70" y="285" width="640" height="113" rx="16" class="transport"/>
+  <text x="102" y="326" class="layer-title">2　NVLS transport / channels</text>
+  <text x="102" y="362" class="body">capability check · handle exchange · chunk/channel resources</text>
+
+  <rect x="70" y="438" width="305" height="144" rx="16" class="address"/>
+  <text x="102" y="478" class="layer-title">3a　CUDA multicast VA</text>
+  <text x="102" y="516" class="body">create · add device</text>
+  <text x="102" y="548" class="body">bind memory · cuMemMap</text>
+
+  <rect x="405" y="438" width="305" height="144" rx="16" class="isa"/>
+  <text x="437" y="478" class="layer-title">3b　PTX multimem</text>
+  <text x="437" y="516" class="body">multimem.ld_reduce</text>
+  <text x="437" y="548" class="body">multimem.red</text>
+
+  <rect x="70" y="625" width="640" height="122" rx="16" class="hardware"/>
+  <text x="102" y="668" class="layer-title">4　NVLink fabric / NVSwitch SHARP</text>
+  <text x="102" y="706" class="body">multicast transport · in-network reduction · result distribution</text>
+
+  <!-- Side paths. -->
+  <rect x="775" y="176" width="170" height="100" rx="14" class="risk"/>
+  <text x="860" y="212" text-anchor="middle" class="layer-title">Fallback path</text>
+  <text x="860" y="246" text-anchor="middle" class="body">Ring / Tree</text>
+
+  <rect x="755" y="432" width="210" height="182" rx="14" class="side"/>
+  <text x="860" y="470" text-anchor="middle" class="layer-title">Validation signals</text>
+  <text x="780" y="508" class="small">• capability / topology</text>
+  <text x="780" y="538" class="small">• graph / tuning logs</text>
+  <text x="780" y="568" class="small">• nccl-tests comparison</text>
+  <text x="780" y="598" class="small">• step time / counters</text>
+
+  <rect x="70" y="782" width="895" height="67" rx="12" class="side"/>
+  <text x="518" y="810" text-anchor="middle" class="body">Requirements: hardware + driver/CUDA + multicast mapping + NCCL selection</text>
+  <text x="518" y="837" text-anchor="middle" class="small">NVLS support ≠ selected for this message; forced NVLS ≠ always faster in production</text>
+</svg>

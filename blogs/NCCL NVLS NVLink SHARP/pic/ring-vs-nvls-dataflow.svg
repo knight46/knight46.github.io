@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="780" viewBox="0 0 1000 780" role="img" aria-labelledby="title desc">
+  <title id="title">8-GPU Ring AllReduce 与 NCCL NVLS 数据流对比</title>
+  <desc id="desc">左侧展示 Ring 中 chunk 逐跳经过八张 GPU，右侧展示 GPU 经 multicast 地址和 NVSwitch SHARP 规约并分发结果的概念路径。</desc>
+  <defs>
+    <marker id="arrow-ring" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#dc6b19"/>
+    </marker>
+    <marker id="arrow-reduce" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-out" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#15803d"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .title { fill: #0f172a; font: 700 32px Arial, sans-serif; }
+      .panel-title { fill: #172033; font: 700 25px Arial, sans-serif; }
+      .label { fill: #172033; font: 700 20px Arial, sans-serif; }
+      .body { fill: #334155; font: 18px Arial, sans-serif; }
+      .small { fill: #475569; font: 16px Arial, sans-serif; }
+      .gpu { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .fabric { fill: #ffedd5; stroke: #c2410c; stroke-width: 2; }
+      .result { fill: #dcfce7; stroke: #15803d; stroke-width: 2; }
+      .ring-edge { fill: none; stroke: #dc6b19; stroke-width: 4; marker-end: url(#arrow-ring); }
+      .reduce-edge { fill: none; stroke: #b45309; stroke-width: 3.5; marker-end: url(#arrow-reduce); }
+      .out-edge { fill: none; stroke: #15803d; stroke-width: 3.5; marker-end: url(#arrow-out); }
+      .note { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1000" height="780"/>
+  <text x="500" y="52" text-anchor="middle" class="title">Ring hop-by-hop vs. NVLS in-fabric reduction</text>
+  <rect x="28" y="84" width="456" height="618" rx="18" class="panel"/>
+  <rect x="516" y="84" width="456" height="618" rx="18" class="panel"/>
+  <text x="256" y="126" text-anchor="middle" class="panel-title">Traditional Ring AllReduce</text>
+  <text x="744" y="126" text-anchor="middle" class="panel-title">NCCL NVLS / NVLink SHARP</text>
+
+  <!-- Connectors are drawn before nodes. -->
+  <path d="M147 208 L190 174" class="ring-edge"/>
+  <path d="M262 163 L325 163" class="ring-edge"/>
+  <path d="M397 174 L385 220" class="ring-edge"/>
+  <path d="M421 266 L421 380" class="ring-edge"/>
+  <path d="M385 426 L397 480" class="ring-edge"/>
+  <path d="M325 503 L262 503" class="ring-edge"/>
+  <path d="M190 492 L147 414" class="ring-edge"/>
+  <path d="M111 380 L111 236" class="ring-edge"/>
+
+  <path d="M576 226 C590 260 616 282 640 315" class="reduce-edge"/>
+  <path d="M681 226 C686 260 694 282 705 315" class="reduce-edge"/>
+  <path d="M786 226 C782 260 774 282 765 315" class="reduce-edge"/>
+  <path d="M891 226 C874 260 850 282 830 315" class="reduce-edge"/>
+  <path d="M640 435 C616 464 590 486 576 505" class="out-edge"/>
+  <path d="M705 435 C694 464 686 486 681 505" class="out-edge"/>
+  <path d="M765 435 C774 464 782 486 786 505" class="out-edge"/>
+  <path d="M830 435 C850 464 874 486 891 505" class="out-edge"/>
+
+  <!-- Ring GPU nodes. -->
+  <g>
+    <rect x="75" y="190" width="72" height="46" rx="10" class="gpu"/><text x="111" y="220" text-anchor="middle" class="label">G0</text>
+    <rect x="190" y="140" width="72" height="46" rx="10" class="gpu"/><text x="226" y="170" text-anchor="middle" class="label">G1</text>
+    <rect x="325" y="140" width="72" height="46" rx="10" class="gpu"/><text x="361" y="170" text-anchor="middle" class="label">G2</text>
+    <rect x="385" y="220" width="72" height="46" rx="10" class="gpu"/><text x="421" y="250" text-anchor="middle" class="label">G3</text>
+    <rect x="385" y="380" width="72" height="46" rx="10" class="gpu"/><text x="421" y="410" text-anchor="middle" class="label">G4</text>
+    <rect x="325" y="480" width="72" height="46" rx="10" class="gpu"/><text x="361" y="510" text-anchor="middle" class="label">G5</text>
+    <rect x="190" y="480" width="72" height="46" rx="10" class="gpu"/><text x="226" y="510" text-anchor="middle" class="label">G6</text>
+    <rect x="75" y="380" width="72" height="46" rx="10" class="gpu"/><text x="111" y="410" text-anchor="middle" class="label">G7</text>
+  </g>
+  <text x="266" y="316" text-anchor="middle" class="label">chunk moves hop by hop</text>
+  <text x="266" y="346" text-anchor="middle" class="body">reduce-scatter</text>
+  <text x="266" y="374" text-anchor="middle" class="body">+ all-gather</text>
+  <text x="256" y="574" text-anchor="middle" class="small">Per-rank bytes sent ≈ 2(p−1)S/p</text>
+  <rect x="65" y="604" width="382" height="62" rx="10" class="note"/>
+  <text x="256" y="630" text-anchor="middle" class="body">GPU SMs execute load / reduce / store</text>
+  <text x="256" y="654" text-anchor="middle" class="small">Each chunk crosses stages and adjacent ranks</text>
+
+  <!-- NVLS GPU nodes and fabric. -->
+  <g>
+    <rect x="540" y="180" width="72" height="46" rx="10" class="gpu"/><text x="576" y="210" text-anchor="middle" class="label">G0</text>
+    <rect x="645" y="180" width="72" height="46" rx="10" class="gpu"/><text x="681" y="210" text-anchor="middle" class="label">G1</text>
+    <rect x="750" y="180" width="72" height="46" rx="10" class="gpu"/><text x="786" y="210" text-anchor="middle" class="label">G2</text>
+    <rect x="855" y="180" width="72" height="46" rx="10" class="gpu"/><text x="891" y="210" text-anchor="middle" class="label">G3</text>
+    <rect x="540" y="505" width="72" height="46" rx="10" class="gpu"/><text x="576" y="535" text-anchor="middle" class="label">G4</text>
+    <rect x="645" y="505" width="72" height="46" rx="10" class="gpu"/><text x="681" y="535" text-anchor="middle" class="label">G5</text>
+    <rect x="750" y="505" width="72" height="46" rx="10" class="gpu"/><text x="786" y="535" text-anchor="middle" class="label">G6</text>
+    <rect x="855" y="505" width="72" height="46" rx="10" class="gpu"/><text x="891" y="535" text-anchor="middle" class="label">G7</text>
+  </g>
+  <rect x="560" y="315" width="368" height="120" rx="16" class="fabric"/>
+  <text x="744" y="350" text-anchor="middle" class="label">multicast VA + multimem</text>
+  <text x="744" y="383" text-anchor="middle" class="panel-title">NVSwitch SHARP</text>
+  <text x="744" y="414" text-anchor="middle" class="body">fabric reduction / result distribution</text>
+  <text x="744" y="585" text-anchor="middle" class="small">8 GPUs join one multicast team</text>
+  <rect x="553" y="604" width="382" height="62" rx="10" class="result"/>
+  <text x="744" y="630" text-anchor="middle" class="body">Less forwarding and SM reduction work</text>
+  <text x="744" y="654" text-anchor="middle" class="small">Kernel, sync, mapping and finalization remain</text>
+
+  <text x="500" y="742" text-anchor="middle" class="small">Conceptual flow, not cycle-accurate wiring; topology, message size, registration and NCCL version decide the path.</text>
+</svg>
