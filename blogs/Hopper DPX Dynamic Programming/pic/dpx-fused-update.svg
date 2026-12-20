@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" role="img" aria-labelledby="title desc">
+  <title id="title">普通整数依赖链与 Hopper DPX 融合更新</title>
+  <desc id="desc">上半部分展示普通 add max max clamp 多级依赖链，下半部分展示 DPX 融合 add max 与三路 max 加 ReLU。底部强调 wavefront、内存和同步不变。</desc>
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/></marker>
+    <style>
+      .sans{font-family:Inter,"Noto Sans SC","Microsoft YaHei",Arial,sans-serif}
+      .title{font-size:30px;font-weight:700;fill:#0f172a}
+      .label{font-size:24px;font-weight:700;fill:#0f172a}
+      .small{font-size:20px;font-weight:600;fill:#334155}
+      .tiny{font-size:18px;font-weight:550;fill:#475569}
+      .box{rx:12;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="960" height="700" rx="24" fill="#f8fafc"/>
+  <text x="48" y="54" class="sans title">cell 内算术：普通依赖链 vs. Hopper DPX 融合</text>
+
+  <g class="sans" transform="translate(48 88)">
+    <rect x="0" y="0" width="864" height="224" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="3"/>
+    <text x="26" y="40" class="label">普通整数路径</text>
+    <text x="26" y="72" class="tiny">中间值逐级产生，形成较长 dependent chain</text>
+    <rect class="box" x="36" y="112" width="130" height="68" fill="#fff" stroke="#2563eb"/>
+    <text x="101" y="141" class="small" text-anchor="middle">add</text><text x="101" y="166" class="tiny" text-anchor="middle">E + penalty</text>
+    <path d="M166 146 L224 146" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <rect class="box" x="238" y="112" width="130" height="68" fill="#fff" stroke="#2563eb"/>
+    <text x="303" y="141" class="small" text-anchor="middle">max</text><text x="303" y="166" class="tiny" text-anchor="middle">gap state</text>
+    <path d="M368 146 L426 146" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <rect class="box" x="440" y="112" width="130" height="68" fill="#fff" stroke="#2563eb"/>
+    <text x="505" y="141" class="small" text-anchor="middle">max × 2</text><text x="505" y="166" class="tiny" text-anchor="middle">H, E, F</text>
+    <path d="M570 146 L628 146" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <rect class="box" x="642" y="112" width="174" height="68" fill="#fff" stroke="#2563eb"/>
+    <text x="729" y="141" class="small" text-anchor="middle">clamp(0)</text><text x="729" y="166" class="tiny" text-anchor="middle">local alignment</text>
+  </g>
+
+  <g class="sans" transform="translate(48 338)">
+    <rect x="0" y="0" width="864" height="224" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>
+    <text x="26" y="40" class="label">Hopper DPX 路径</text>
+    <text x="26" y="72" class="tiny">把常见 min/max 模式压进更少的融合操作</text>
+    <rect class="box" x="64" y="104" width="274" height="84" fill="#fff" stroke="#ea580c"/>
+    <text x="201" y="137" class="small" text-anchor="middle">add + max</text><text x="201" y="166" class="tiny" text-anchor="middle">__viaddmax_s32</text>
+    <path d="M338 146 L466 146" fill="none" stroke="#ea580c" stroke-width="5" marker-end="url(#arrowOrange)"/>
+    <rect class="box" x="482" y="104" width="314" height="84" fill="#fff" stroke="#ea580c"/>
+    <text x="639" y="137" class="small" text-anchor="middle">max3 + ReLU</text><text x="639" y="166" class="tiny" text-anchor="middle">__vimax3_s32_relu</text>
+  </g>
+
+  <g class="sans" transform="translate(48 592)">
+    <rect x="0" y="0" width="270" height="70" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+    <text x="135" y="29" class="small" text-anchor="middle">算术依赖链缩短</text><text x="135" y="55" class="tiny" text-anchor="middle">DPX 直接优化</text>
+    <rect x="340" y="0" width="524" height="70" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+    <text x="602" y="29" class="small" text-anchor="middle">wavefront · memory · synchronization</text>
+    <text x="602" y="55" class="tiny" text-anchor="middle">仍由算法、布局和 kernel 编排决定</text>
+  </g>
+</svg>

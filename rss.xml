@@ -5,7 +5,15 @@
         <link>https://knight46.github.io/</link>
         <description>高性能计算、GPU 系统、深度学习系统和相关研究笔记。</description>
         <language>zh-CN</language>
-        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <item>
+            <title>Hopper DPX 指令：把动态规划的 Min/Max 递推压进 CUDA 融合操作</title>
+            <link>https://knight46.github.io/blog.html?slug=Hopper%20DPX%20Dynamic%20Programming</link>
+            <guid>https://knight46.github.io/blog.html?slug=Hopper%20DPX%20Dynamic%20Programming</guid>
+            <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+            <description>从 Smith-Waterman 的 H/E/F 递推与反对角线 wavefront 出发，解释 Hopper DPX 如何融合 add+min/max、三路 min/max 和 ReLU，并给出 CUDA 映射、性能资源模型、跨架构回退及验证清单。</description>
+            <category>CUDA 高性能计算</category><category>CUDA</category><category>Hopper</category><category>DPX</category><category>Dynamic Programming</category><category>Smith-Waterman</category><category>Scientific Computing</category>
+        </item>
         <item>
             <title>NVLink SHARP 与 NCCL NVLS：把节点内 AllReduce 的规约搬进 NVSwitch</title>
             <link>https://knight46.github.io/blog.html?slug=NCCL%20NVLS%20NVLink%20SHARP</link>

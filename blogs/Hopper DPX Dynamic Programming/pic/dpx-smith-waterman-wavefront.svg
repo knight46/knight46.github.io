@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
+  <title id="title">Smith-Waterman wavefront 与 cell 依赖</title>
+  <desc id="desc">上半部分是完整动态规划矩阵，绿色表示已完成区域，橙色表示当前可并行反对角线，灰色表示尚未就绪区域。下半部分展示一个 cell 对左、上、左上的依赖及 H E F 更新。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      .sans{font-family:Inter,"Noto Sans SC","Microsoft YaHei",Arial,sans-serif}
+      .title{font-size:30px;font-weight:700;fill:#0f172a}
+      .label{font-size:24px;font-weight:650;fill:#0f172a}
+      .small{font-size:20px;font-weight:550;fill:#334155}
+      .tiny{font-size:18px;font-weight:600;fill:#334155}
+      .cell{stroke:#94a3b8;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="960" height="820" rx="24" fill="#f8fafc"/>
+  <text x="48" y="55" class="sans title">反对角线并行：DPX 加速 cell 内部，不改变依赖</text>
+
+  <g transform="translate(62 100)">
+    <text x="0" y="-16" class="sans label">完整评分矩阵 H</text>
+    <g fill="#dcfce7">
+      <rect class="cell" x="0" y="0" width="58" height="58"/><rect class="cell" x="58" y="0" width="58" height="58"/><rect class="cell" x="116" y="0" width="58" height="58"/><rect class="cell" x="174" y="0" width="58" height="58"/><rect class="cell" x="232" y="0" width="58" height="58"/><rect class="cell" x="290" y="0" width="58" height="58"/><rect class="cell" x="348" y="0" width="58" height="58"/>
+      <rect class="cell" x="0" y="58" width="58" height="58"/><rect class="cell" x="58" y="58" width="58" height="58"/><rect class="cell" x="116" y="58" width="58" height="58"/><rect class="cell" x="174" y="58" width="58" height="58"/><rect class="cell" x="232" y="58" width="58" height="58"/><rect class="cell" x="290" y="58" width="58" height="58"/>
+      <rect class="cell" x="0" y="116" width="58" height="58"/><rect class="cell" x="58" y="116" width="58" height="58"/><rect class="cell" x="116" y="116" width="58" height="58"/><rect class="cell" x="174" y="116" width="58" height="58"/><rect class="cell" x="232" y="116" width="58" height="58"/>
+      <rect class="cell" x="0" y="174" width="58" height="58"/><rect class="cell" x="58" y="174" width="58" height="58"/><rect class="cell" x="116" y="174" width="58" height="58"/><rect class="cell" x="174" y="174" width="58" height="58"/>
+      <rect class="cell" x="0" y="232" width="58" height="58"/><rect class="cell" x="58" y="232" width="58" height="58"/><rect class="cell" x="116" y="232" width="58" height="58"/>
+      <rect class="cell" x="0" y="290" width="58" height="58"/><rect class="cell" x="58" y="290" width="58" height="58"/>
+      <rect class="cell" x="0" y="348" width="58" height="58"/>
+    </g>
+    <g fill="#fed7aa" stroke="#f97316" stroke-width="4">
+      <rect x="348" y="58" width="58" height="58"/><rect x="290" y="116" width="58" height="58"/><rect x="232" y="174" width="58" height="58"/><rect x="174" y="232" width="58" height="58"/><rect x="116" y="290" width="58" height="58"/><rect x="58" y="348" width="58" height="58"/>
+    </g>
+    <g fill="#e2e8f0">
+      <rect class="cell" x="348" y="116" width="58" height="58"/>
+      <rect class="cell" x="290" y="174" width="58" height="58"/><rect class="cell" x="348" y="174" width="58" height="58"/>
+      <rect class="cell" x="232" y="232" width="58" height="58"/><rect class="cell" x="290" y="232" width="58" height="58"/><rect class="cell" x="348" y="232" width="58" height="58"/>
+      <rect class="cell" x="174" y="290" width="58" height="58"/><rect class="cell" x="232" y="290" width="58" height="58"/><rect class="cell" x="290" y="290" width="58" height="58"/><rect class="cell" x="348" y="290" width="58" height="58"/>
+      <rect class="cell" x="116" y="348" width="58" height="58"/><rect class="cell" x="174" y="348" width="58" height="58"/><rect class="cell" x="232" y="348" width="58" height="58"/><rect class="cell" x="290" y="348" width="58" height="58"/><rect class="cell" x="348" y="348" width="58" height="58"/>
+    </g>
+    <g class="sans tiny" text-anchor="middle">
+      <text x="29" y="37">0</text><text x="87" y="37">0</text><text x="145" y="37">0</text><text x="203" y="37">0</text><text x="261" y="37">0</text><text x="319" y="37">0</text><text x="377" y="37">0</text>
+      <text x="29" y="95">0</text><text x="29" y="153">0</text><text x="29" y="211">0</text><text x="29" y="269">0</text><text x="29" y="327">0</text><text x="29" y="385">0</text>
+      <text x="377" y="95">•</text><text x="319" y="153">•</text><text x="261" y="211">•</text><text x="203" y="269">•</text><text x="145" y="327">•</text><text x="87" y="385">•</text>
+    </g>
+    <rect x="-7" y="-7" width="420" height="420" rx="10" fill="none" stroke="#334155" stroke-width="3"/>
+  </g>
+
+  <g class="sans" transform="translate(525 117)">
+    <text x="0" y="0" class="label">状态图例</text>
+    <rect x="0" y="28" width="42" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="58" y="52" class="small">已完成 wavefront</text>
+    <rect x="0" y="82" width="42" height="32" rx="6" fill="#fed7aa" stroke="#f97316" stroke-width="3"/>
+    <text x="58" y="106" class="small">当前并行反对角线</text>
+    <rect x="0" y="136" width="42" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+    <text x="58" y="160" class="small">尚未就绪</text>
+    <path d="M20 205 C115 205 145 248 235 248" fill="none" stroke="#f97316" stroke-width="5" marker-end="url(#arrow)"/>
+    <text x="0" y="286" class="label">并行度形状</text>
+    <path d="M0 350 L80 315 L160 280 L240 315 L320 350" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="384" class="small">短 → 宽 → 短</text>
+  </g>
+
+  <line x1="48" y1="552" x2="912" y2="552" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="48" y="595" class="sans label">一个 cell 的真实依赖</text>
+  <g class="sans" transform="translate(64 626)">
+    <rect x="0" y="58" width="142" height="72" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+    <text x="71" y="88" class="small" text-anchor="middle">左 (i,j−1)</text><text x="71" y="116" class="tiny" text-anchor="middle">H, E</text>
+    <rect x="185" y="0" width="142" height="72" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/>
+    <text x="256" y="30" class="small" text-anchor="middle">左上 (i−1,j−1)</text><text x="256" y="58" class="tiny" text-anchor="middle">H + score</text>
+    <rect x="370" y="58" width="142" height="72" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="3"/>
+    <text x="441" y="88" class="small" text-anchor="middle">上 (i−1,j)</text><text x="441" y="116" class="tiny" text-anchor="middle">H, F</text>
+    <path d="M142 118 V165 H570 V120 H592" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M327 36 H570 V78 H592" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M512 94 L592 94" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="605" y="44" width="245" height="102" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="4"/>
+    <text x="727" y="78" class="label" text-anchor="middle">当前 cell (i,j)</text>
+    <text x="727" y="112" class="small" text-anchor="middle">更新 E、F、H</text>
+    <text x="727" y="138" class="tiny" text-anchor="middle">DPX 缩短内部算术链</text>
+  </g>
+</svg>
