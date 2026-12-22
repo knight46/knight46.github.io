@@ -9,6 +9,7 @@
         content="AzathothLXL 的个人网站，包含简介、博客、相册、简历和联系方式。"
     >
     <link rel="canonical" href="https://knight46.github.io/">
+    <meta name="theme-color" content="#070c0e">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AzathothLXL's Space">
     <meta property="og:title" content="AzathothLXL's Space">
@@ -20,239 +21,707 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Jura:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap"
         rel="stylesheet"
     >
-    <link rel="stylesheet" href="style.css?v=20261221082212">
+    <link rel="stylesheet" href="style.css?v=20261222213000">
+    <noscript><style>.boot { display: none !important; } body.is-booting { overflow: auto; }</style></noscript>
 </head>
-<body data-page="home">
-    <nav class="site-nav" aria-label="站点导航">
-        <a href="#intro" data-scroll>简介</a>
-        <a href="#blogs" data-scroll>文章</a>
-        <a href="#album" data-scroll>随笔</a>
-        <a href="#resume" data-scroll>简历</a>
-        <a href="#contact" data-scroll>联系</a>
-    </nav>
+<body data-page="home" class="hud-body is-booting">
+    <!-- ============ Boot sequence (removed once the console is ready) ============ -->
+    <div class="boot" id="boot" role="status" aria-label="Loading console">
+        <svg class="boot-reticle" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="bt-fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#000"/>
+                    <stop offset="0.3" stop-color="#fff"/>
+                    <stop offset="0.7" stop-color="#fff"/>
+                    <stop offset="1" stop-color="#000"/>
+                </linearGradient>
+                <mask id="bt-mask" maskUnits="userSpaceOnUse" x="960" y="110" width="240" height="480">
+                    <rect x="960" y="110" width="240" height="480" fill="url(#bt-fade)"/>
+                </mask>
+            </defs>
 
-    <main class="page-stack">
-        <section class="page-section intro-section" id="intro">
-            <div class="container">
-                <div class="glass-panel hero-panel reveal">
-                    <div class="avatar-column">
-                        <div class="avatar-shell">
-                            <img src="./src/pictures/avatar.png" alt="AzathothLXL 的头像">
-                        </div>
-                    </div>
+            <g class="br-outer">
+                <path class="br-faint br-draw" pathLength="1" d="M458.4 46.4A335 335 0 0 0 458.4 653.6"/>
+                <path class="br-faint br-draw" pathLength="1" style="animation-delay:.12s" d="M741.6 46.4A335 335 0 0 1 741.6 653.6"/>
+                <path class="br-bright br-draw" pathLength="1" style="animation-delay:.3s" d="M271.1 469.7A350 350 0 0 0 399.3 636.7"/>
+                <path class="br-bright br-draw" pathLength="1" style="animation-delay:.4s" d="M928.9 469.7A350 350 0 0 1 800.8 636.7"/>
+                <path class="br-dotted" d="M404 116.4A305 305 0 0 0 404 583.6"/>
+                <path class="br-dotted" style="animation-delay:.35s" d="M833.6 154A305 305 0 0 1 833.6 546"/>
+                <path class="br-mid br-draw" pathLength="1" style="animation-delay:.2s" d="M383.5 225A250 250 0 0 0 383.5 475"/>
+                <path class="br-mid br-draw" pathLength="1" style="animation-delay:.28s" d="M816.5 225A250 250 0 0 1 816.5 475"/>
+                <circle class="br-knob" cx="383.5" cy="475" r="5.5"/>
+                <circle class="br-knob" cx="816.5" cy="225" r="5.5"/>
+            </g>
 
-                    <div class="hero-copy">
-                        <p class="section-kicker">INTRO</p>
-                        <h1>AzathothLXL</h1>
-                        <p class="hero-lead">High Performance Computing / Computer Vision / Quantum Chemistry Computing</p>
-                        <p class="hero-description">
-                            这里整理我对高性能计算、视觉算法与计算化学的长期学习记录，也收纳一些生活照片和短随笔。
-                            主页会保持轻量、克制和可持续更新：技术内容放在文章里，日常片段留给相册。
-                        </p>
+            <g class="br-dots" id="boot-dots"></g>
 
-                        <div class="intro-lines">
-                            <p><span>focus</span> HPC runtime / GPU communication / Computer Vision / Quantum Chemistry</p>
-                            <p><span>life</span> 拼胶 / 健身 / League of Legends / 随手拍</p>
-                            <p><span>site</span> 一个持续更新的个人知识库与生活切片。</p>
-                        </div>
+            <g class="br-beams">
+                <path class="br-beam" pathLength="1" style="--w:6;--o:.78;animation-delay:.25s" d="M-40 292 500 340"/>
+                <path class="br-beam" pathLength="1" style="--w:2.5;--o:.55;animation-delay:.35s" d="M-40 318 500 344"/>
+                <path class="br-beam" pathLength="1" style="--w:4;--o:.38;animation-delay:.45s" d="M20 262 500 336"/>
+                <path class="br-beam" pathLength="1" style="--w:1.5;--o:.5;animation-delay:.55s" d="M-40 374 500 354"/>
+                <path class="br-beam" pathLength="1" style="--w:2.5;--o:.72;animation-delay:.4s" d="M700 352 1240 352"/>
+            </g>
+
+            <g class="br-ticks">
+                <path d="M760 344v16M850 338v28M940 344v16M1030 338v28"/>
+                <path class="br-tri" d="M682 372l7-11 7 11z"/>
+                <text x="846" y="394" class="br-label">2</text>
+                <text x="1026" y="394" class="br-label">3</text>
+            </g>
+
+            <g class="br-sliders">
+                <path class="br-rail" d="M170 118h190"/>
+                <path class="br-rail" d="M176 424h180"/>
+                <path class="br-rail" d="M842 172h148"/>
+                <path class="br-rail" d="M852 452h132"/>
+                <circle class="br-knob" cx="248" cy="205" r="7"/>
+                <path class="br-slide br-grow" d="M257 205h200"/>
+                <text x="214" y="211" class="br-label">0</text>
+                <path class="br-slide br-grow" d="M766 262h178"/>
+                <path class="br-cap" d="M946 252v20"/>
+                <text x="960" y="269" class="br-label">0</text>
+                <circle class="br-knob" cx="326" cy="520" r="7"/>
+                <path class="br-slide br-grow" d="M335 520h126"/>
+                <text x="252" y="526" class="br-label">+5</text>
+                <path class="br-slide br-grow" d="M776 535h110"/>
+                <path class="br-cap" d="M888 525v20"/>
+                <text x="914" y="542" class="br-label">-5</text>
+            </g>
+
+            <g class="br-side">
+                <text x="30" y="96" class="br-label br-dim">350</text>
+                <text x="30" y="444" class="br-label br-dim">280</text>
+                <circle class="br-end br-dim-fill" cx="44" cy="160" r="5"/>
+                <circle class="br-end br-dim-fill" cx="44" cy="300" r="5"/>
+            </g>
+
+            <g class="br-core">
+                <circle class="br-seg2 br-spin-rev" cx="600" cy="350" r="112"/>
+                <circle class="br-track" cx="600" cy="350" r="97"/>
+                <circle class="br-arc" id="boot-arc" cx="600" cy="350" r="97" pathLength="100" transform="rotate(-90 600 350)"/>
+                <circle class="br-seg br-spin" cx="600" cy="350" r="85"/>
+                <circle class="br-core-ring" cx="600" cy="350" r="74"/>
+            </g>
+
+            <g mask="url(#bt-mask)">
+                <g id="boot-tape"></g>
+            </g>
+            <rect class="bt-box" x="1010" y="326" width="128" height="48"/>
+            <text class="bt-value" x="1128" y="361" text-anchor="end"><tspan class="bt-big" id="bt-big">00</tspan><tspan class="bt-small" id="bt-small">00</tspan></text>
+            <circle class="br-end" cx="1156" cy="350" r="4"/>
+        </svg>
+
+        <div class="boot-shock" aria-hidden="true"></div>
+        <div class="boot-center">
+            <p class="boot-pct" aria-hidden="true"><span class="pct-stack"><span class="pct-outline" id="boot-pct-a">000</span><span class="pct-fill" id="boot-pct-b">000</span></span><em>%</em></p>
+            <p class="boot-status" id="boot-status">LINKING</p>
+        </div>
+        <p class="boot-head"><span>AZATHOTHLXL</span> // BOOT SEQUENCE</p>
+        <p class="boot-node">NODE · KNIGHT46.GITHUB.IO</p>
+        <div class="boot-log" id="boot-log" aria-hidden="true"></div>
+        <p class="boot-timer" aria-hidden="true"><span>ELAPSED</span><strong id="boot-timer">0.00</strong><em>S</em></p>
+        <p class="boot-skip">CLICK OR PRESS ANY KEY TO SKIP</p>
+    </div>
+    <script>
+    (function () {
+        var boot = document.getElementById("boot");
+        if (!boot) {
+            return;
+        }
+
+        var quick = false;
+        try {
+            quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var saved = JSON.parse(window.localStorage.getItem("azathoth-hud-prefs") || "{}");
+            if (saved && saved.motion === false) {
+                quick = true;
+            }
+        } catch (error) {
+            // Storage may be unavailable; fall back to the full sequence.
+        }
+        if (quick) {
+            boot.classList.add("is-quick");
+        }
+
+        var byId = function (id) { return document.getElementById(id); };
+        var pad = function (value, size) {
+            value = String(value);
+            while (value.length < size) {
+                value = "0" + value;
+            }
+            return value;
+        };
+        var MIN_MS = quick ? 300 : 2200;
+        var MAX_MS = 9000;
+        var start = performance.now();
+        var cap = 55;
+        var value = 0;
+        var finished = false;
+        var exiting = false;
+        var skipped = false;
+        var marks = {};
+        var outline = byId("boot-pct-a");
+        var fill = byId("boot-pct-b");
+        var status = byId("boot-status");
+        var log = byId("boot-log");
+        var timer = byId("boot-timer");
+        var arc = byId("boot-arc");
+        var tape = byId("boot-tape");
+        var big = byId("bt-big");
+        var small = byId("bt-small");
+
+        // Dot lattice inside the reticle; the centre column uses dashes.
+        var dots = [];
+        for (var gx = -9; gx <= 9; gx += 1) {
+            for (var gy = -9; gy <= 9; gy += 1) {
+                var x = 600 + gx * 32;
+                var y = 350 + gy * 32;
+                var d = Math.sqrt((x - 600) * (x - 600) + (y - 350) * (y - 350));
+                if (d > 292 || d < 128) {
+                    continue;
+                }
+                var style = ' style="--o:' + (0.85 - d / 420).toFixed(2) + ';animation-delay:' + Math.round(d * 2.4) + 'ms"';
+                dots.push(gx === 0
+                    ? '<rect x="' + (x - 7) + '" y="' + (y - 1.3) + '" width="14" height="2.6"' + style + '/>'
+                    : '<circle cx="' + x + '" cy="' + y + '" r="1.8"' + style + '/>');
+            }
+        }
+        byId("boot-dots").innerHTML = dots.join("");
+
+        // Altimeter-style tape: the label equal to the current value sits behind the box.
+        var marksSvg = [];
+        for (var v = 0; v <= 1000; v += 50) {
+            var ty = 350 - v * 0.9;
+            marksSvg.push(v % 100 === 0
+                ? '<text x="1124" y="' + (ty + 8) + '" text-anchor="end" class="bt-major">' + pad(v, 4) + '</text>'
+                : '<path class="bt-minor" d="M1112 ' + ty + 'h14"/>');
+        }
+        tape.innerHTML = marksSvg.join("");
+
+        function addLog(text, tone) {
+            var line = document.createElement("span");
+            line.className = tone || "";
+            line.textContent = "[" + ((performance.now() - start) / 1000).toFixed(2) + "s] " + text;
+            log.appendChild(line);
+            while (log.children.length > 7) {
+                log.removeChild(log.firstChild);
+            }
+        }
+
+        function mark(name, nextCap, text) {
+            if (marks[name]) {
+                return;
+            }
+            marks[name] = true;
+            cap = Math.max(cap, nextCap);
+            if (text) {
+                addLog(text, "is-ok");
+            }
+        }
+
+        // script.js reports real milestones through this hook.
+        window.__bootMark = function (name) {
+            if (name === "manifest") {
+                var data = window.CONTENT_MANIFEST || {};
+                mark(name, 80, "LINK MANIFEST · " + pad((data.blogs || []).length, 3) + " ART / " + pad((data.album || []).length, 3) + " IMG .. OK");
+            } else if (name === "hud") {
+                mark(name, 93, "MOUNT WINDOW MANAGER ......... OK");
+                addLog("RENDER TERRAIN + SPECTRUM .... OK", "is-ok");
+            }
+        };
+
+        addLog("BOOT SEQ // AZATHOTHLXL CONSOLE");
+        addLog("HANDSHAKE KNIGHT46.GITHUB.IO . OK", "is-ok");
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+                addLog("RESOLVE TYPEFACES ............ OK", "is-ok");
+            });
+        }
+        window.addEventListener("load", function () {
+            mark("load", 100, "CACHE STATIC ASSETS .......... OK");
+        });
+
+        function phase(percent) {
+            if (percent < 30) return "LINKING";
+            if (percent < 60) return "SYNCING";
+            if (percent < 90) return "DECODING";
+            return "CALIBRATING";
+        }
+
+        function exit() {
+            exiting = true;
+            boot.classList.add("is-exiting");
+            document.body.classList.remove("is-booting");
+            if (!quick) {
+                document.body.classList.add("boot-reveal");
+            }
+            window.removeEventListener("keydown", skip);
+            window.setTimeout(function () {
+                if (boot.parentNode) {
+                    boot.parentNode.removeChild(boot);
+                }
+            }, quick ? 340 : 1150);
+            window.setTimeout(function () {
+                document.body.classList.remove("boot-reveal");
+            }, 2000);
+        }
+
+        function finish() {
+            finished = true;
+            status.textContent = "SYSTEM READY";
+            boot.classList.add("is-complete");
+            addLog("ALL SYSTEMS NOMINAL", "is-hot");
+            window.setTimeout(exit, quick ? 80 : 460);
+        }
+
+        function skip() {
+            skipped = true;
+            cap = 100;
+        }
+
+        function render(now) {
+            if (exiting) {
+                return;
+            }
+            var elapsed = now - start;
+            if (elapsed > MAX_MS) {
+                cap = 100;
+            }
+            var ramp = skipped ? 1 : Math.min(1, elapsed / MIN_MS);
+            var target = Math.min(cap, 100 * (1 - Math.pow(1 - ramp, 2)));
+            value += (target - value) * (skipped || quick ? 0.45 : 0.1);
+            if (Math.abs(target - value) < 0.2) {
+                value = target;
+            }
+
+            var percent = Math.floor(value);
+            var text = pad(percent, 3);
+            var seq = pad(Math.round(value * 10), 4);
+            outline.textContent = text;
+            fill.textContent = text;
+            boot.style.setProperty("--pf", (value / 100).toFixed(4));
+            arc.style.strokeDasharray = value.toFixed(2) + " 100";
+            tape.setAttribute("transform", "translate(0 " + (value * 9).toFixed(1) + ")");
+            big.textContent = seq.slice(0, 2);
+            small.textContent = seq.slice(2);
+            timer.textContent = (elapsed / 1000).toFixed(2);
+
+            if (!finished) {
+                status.textContent = phase(percent);
+                if (value >= 100) {
+                    finish();
+                }
+            }
+            window.requestAnimationFrame(render);
+        }
+
+        boot.addEventListener("click", skip);
+        window.addEventListener("keydown", skip);
+        window.requestAnimationFrame(render);
+    })();
+    </script>
+
+    <div class="hud-shell">
+        <!-- ============ LEFT: identity + navigation ============ -->
+        <aside class="hud-left" aria-label="Navigation">
+            <section class="hud-block status-block">
+                <div class="status-row">
+                    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                        <polygon class="bm-ring" points="32,5 56,19 56,45 32,59 8,45 8,19"/>
+                        <path class="bm-glyph" d="M20 44 32 20 44 44"/>
+                        <path class="bm-bar" d="M25.5 36h13"/>
+                    </svg>
+                    <div class="status-copy">
+                        <p class="micro">NODE · KNIGHT46</p>
+                        <p class="status-word">ONLINE</p>
                     </div>
                 </div>
-            </div>
-        </section>
+                <div class="status-timeline" aria-hidden="true"><i></i><i class="is-hot"></i><i></i><i></i></div>
+                <p class="status-clock" id="uptime">00:00:00</p>
+                <p class="micro micro-split"><span>SESSION UPTIME</span><span id="session-code">S-0000</span></p>
+            </section>
 
-        <section class="page-section" id="blogs">
-            <div class="container blog-layout">
-                <div class="glass-panel content-panel reveal">
-                    <div class="panel-head">
-                        <div>
-                            <p class="panel-kicker">Latest Notes</p>
-                            <h3>近期文章</h3>
-                        </div>
-                        <span class="panel-note">Research / HPC / Systems</span>
+            <section class="hud-block user-block">
+                <div class="chip-row"><span class="chip">USER</span><span>SIGNAL FEED</span></div>
+                <div class="user-row">
+                    <div class="user-avatar">
+                        <img src="./src/pictures/avatar.png" alt="AzathothLXL avatar">
                     </div>
-                    <div class="blog-tools" aria-label="文章筛选和搜索">
-                        <label class="search-field">
-                            <span>搜索文章</span>
-                            <input id="blog-search" type="search" placeholder="Search title, tag, summary..." autocomplete="off">
-                        </label>
-                        <div class="category-filter" id="blog-category-filter" aria-label="文章分类"></div>
-                    </div>
-                    <div class="panel-scroll blog-scroll" id="blogs-list"></div>
+                    <canvas class="user-wave" id="user-wave"></canvas>
                 </div>
-            </div>
-        </section>
+                <p class="micro micro-split"><span>AZATHOTHLXL</span><span>HPC · CV · QC</span></p>
+            </section>
 
-        <section class="page-section" id="album">
-            <div class="container split-layout album-layout">
-                <div class="glass-panel section-panel reveal">
-                    <p class="section-kicker">PHOTO ESSAYS</p>
-                    <h2>随笔</h2>
-                    <p class="section-copy">
-                        这里不是正式相册，而是生活照片和短句记录。训练后的状态、桌面的物件、游戏后的片刻，
-                        都可以以更轻的方式留下来。
-                    </p>
-                </div>
+            <p class="mission"><span class="chip">FOCUS:</span><span>HPC / GPU Systems</span></p>
 
-                <div class="glass-panel content-panel reveal">
-                    <div class="panel-head">
-                        <div>
-                            <p class="panel-kicker">Life Frames</p>
-                            <h3>生活片段</h3>
-                        </div>
-                        <span class="panel-note">点击卡片查看照片随笔</span>
-                    </div>
-                    <div class="panel-scroll album-scroll">
-                        <div class="album-masonry" id="album-list"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <nav class="hud-nav" aria-label="Site sections">
+                <button class="nav-row" type="button" data-open="intro" data-nav-key="intro" style="--n:0">
+                    <span class="nav-text"><span class="nav-label">INTRO</span><span class="nav-sub">PROFILE / ID</span></span>
+                    <span class="nav-sep" aria-hidden="true"></span>
+                    <span class="nav-value">ID</span>
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 40 40"><circle class="i-a" cx="20" cy="14" r="7.5"/><path class="i-b" d="M6 35c1.6-8.4 7-12.6 14-12.6S32.4 26.6 34 35z"/><circle class="i-c" cx="31" cy="8" r="3"/></svg>
+                    </span>
+                </button>
+                <button class="nav-row" type="button" data-open="blog" data-nav-key="blog" style="--n:1">
+                    <span class="nav-text"><span class="nav-label">BLOG</span><span class="nav-sub">TECH ARTICLES</span></span>
+                    <span class="nav-sep" aria-hidden="true"></span>
+                    <span class="nav-value" data-stat="articles">000</span>
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 40 40"><path class="i-a" d="M8 5h17l8 8v22H8z"/><path class="i-b" d="M25 5v8h8z"/><path class="i-k" d="M13.5 18.5h14M13.5 23.5h14M13.5 28.5h8"/></svg>
+                    </span>
+                </button>
+                <button class="nav-row" type="button" data-open="photos" data-nav-key="photos" style="--n:2">
+                    <span class="nav-text"><span class="nav-label">PHOTOS</span><span class="nav-sub">PHOTO ESSAYS</span></span>
+                    <span class="nav-sep" aria-hidden="true"></span>
+                    <span class="nav-value" data-stat="photos">000</span>
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 40 40"><path class="i-a" d="M4 13h8.5l3-4.5h9l3 4.5H36v21H4z"/><circle class="i-d" cx="20" cy="23" r="7.5"/><circle class="i-b" cx="20" cy="23" r="4"/><circle class="i-c" cx="31" cy="17.5" r="1.8"/></svg>
+                    </span>
+                </button>
+                <button class="nav-row" type="button" data-open="resume" data-nav-key="resume" style="--n:3">
+                    <span class="nav-text"><span class="nav-label">RESUME</span><span class="nav-sub">CV / RECORD</span></span>
+                    <span class="nav-sep" aria-hidden="true"></span>
+                    <span class="nav-value">CV</span>
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 40 40"><rect class="i-a" x="4" y="9" width="32" height="23" rx="1.5"/><circle class="i-d" cx="13.5" cy="18" r="3.6"/><path class="i-k" d="M9 26.5h9"/><path class="i-b" d="M22 15h10v2.6H22zM22 20.5h10v2.6H22zM22 26h6v2.6h-6z"/></svg>
+                    </span>
+                </button>
+                <button class="nav-row" type="button" data-open="contact" data-nav-key="contact" style="--n:4">
+                    <span class="nav-text"><span class="nav-label">CONTACT</span><span class="nav-sub">COMM LINK</span></span>
+                    <span class="nav-sep" aria-hidden="true"></span>
+                    <span class="nav-value">03</span>
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 40 40"><circle class="i-c" cx="20" cy="21" r="4.2"/><path class="i-s" d="M12.5 28.5a10.5 10.5 0 0 1 0-15M27.5 13.5a10.5 10.5 0 0 1 0 15"/><path class="i-s i-s-dim" d="M7 33.5a17.5 17.5 0 0 1 0-25M33 8.5a17.5 17.5 0 0 1 0 25"/></svg>
+                    </span>
+                </button>
+            </nav>
 
-        <section class="page-section" id="resume">
-            <div class="container">
-                <div class="glass-panel resume-panel reveal">
-                    <div class="resume-title-row">
-                        <div>
-                            <p class="section-kicker">RESUME</p>
-                            <h2>个人简历</h2>
-                        </div>
-                        <button class="resume-download-button" type="button" data-open-resume-download>
-                            详细简历 Download
+            <section class="hud-block comm-block">
+                <div class="chip-row chip-row-start"><span class="chip">DISPLAY LINK</span><span>CONSOLE</span></div>
+                <div class="toggle-grid">
+                    <div class="toggle-cell">
+                        <p class="toggle-label">MOTION</p>
+                        <button class="hud-toggle" type="button" data-pref="motion" aria-pressed="true" aria-label="Toggle motion">
+                            <svg viewBox="0 0 44 26" aria-hidden="true"><rect class="tg-track" x="1.5" y="3.5" width="41" height="19" rx="9.5"/><circle class="tg-knob" cx="12" cy="13" r="6"/></svg>
+                            <strong data-pref-state>ON</strong>
                         </button>
                     </div>
-                    <div class="resume-grid" aria-label="简历概要">
-                        <div>
-                            <span>Research</span>
-                            <strong>HPC / GPU Acceleration / Scientific Computing</strong>
-                        </div>
-                        <div>
-                            <span>Education</span>
-                            <strong>Hiroshima University / Chengdu University of Technology</strong>
-                        </div>
-                        <div>
-                            <span>Engineering</span>
-                            <strong>C++ / CUDA / Python / Rust</strong>
-                        </div>
-                    </div>
-                    <div class="resume-detail-grid" aria-label="简历详细内容">
-                        <section>
-                            <h3>研究方向</h3>
-                            <ul>
-                                <li>高性能计算、GPU 加速与科学计算软件开发</li>
-                                <li>CUDA 后端实现、GPU memory layout、任务划分与 profiling</li>
-                                <li>深度学习系统、计算机视觉与量子化学计算工具链</li>
-                            </ul>
-                        </section>
-                        <section>
-                            <h3>科研与工程经历</h3>
-                            <ul>
-                                <li>参与 GPU 加速量子化学能量计算相关科研项目</li>
-                                <li>负责 DFT/RKS 计算模块的 baseline、GPU 后端与性能优化流程</li>
-                                <li>围绕分块调度、CUDA streams、cuBLAS 与 batched GEMM 建设可验证的 HPC 模块</li>
-                            </ul>
-                        </section>
-                        <section>
-                            <h3>实习与应用开发</h3>
-                            <ul>
-                                <li>参与汽车行业生成式 AI / RAG 应用开发，处理企业知识检索与问答场景</li>
-                                <li>参与工业视觉算法项目，覆盖数据处理、模型训练、部署验证与自动化脚本</li>
-                                <li>使用 PyTorch、OpenCV 与 Python 工具链支持模型迭代和页面展示优化</li>
-                            </ul>
-                        </section>
-                        <section>
-                            <h3>成果与荣誉</h3>
-                            <ul>
-                                <li>参与 SCI 期刊工业视觉检测论文工作，涉及工业视觉检测与低功耗部署</li>
-                                <li>参与开源科学计算项目中的 DFT 算法构建、GPU 加速与工程集成</li>
-                                <li>获得多项国家级 / 全国级竞赛奖项，并具备日语与英语能力证书</li>
-                            </ul>
-                        </section>
-                    </div>
-                    <div class="resume-actions">
-                        <a class="ghost-button" href="#blogs" data-scroll>查看技术文章</a>
-                        <a class="ghost-button" href="https://github.com/knight46" target="_blank" rel="noreferrer">GitHub</a>
-                        <a class="ghost-button" href="mailto:AzathothLXL@outlook.com">Email</a>
+                    <div class="toggle-cell">
+                        <p class="toggle-label">GRID</p>
+                        <button class="hud-toggle" type="button" data-pref="grid" aria-pressed="true" aria-label="Toggle grid overlay">
+                            <svg viewBox="0 0 44 26" aria-hidden="true"><rect class="tg-track" x="1.5" y="3.5" width="41" height="19" rx="9.5"/><circle class="tg-knob" cx="12" cy="13" r="6"/></svg>
+                            <strong data-pref-state>ON</strong>
+                        </button>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </aside>
 
-        <section class="page-section contact-section" id="contact">
-            <div class="container">
-                <div class="glass-panel contact-panel reveal">
-                    <div class="contact-copy">
-                        <p class="section-kicker">CONTACT</p>
-                        <h2>联系方式</h2>
-                        <p class="section-copy">
-                            欢迎交流技术、研究笔记、项目想法，或者单纯看看这个个人主页接下来会变成什么样。
-                        </p>
+        <!-- ============ CENTER: stage + windows ============ -->
+        <main class="hud-center">
+            <header class="hud-topbar">
+                <div class="brand">
+                    <svg class="brand-dots" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="3.2" class="bd-core"/>
+                        <circle cx="16" cy="4.5" r="2.2"/><circle cx="24.1" cy="7.9" r="1.4"/><circle cx="27.5" cy="16" r="2.2"/><circle cx="24.1" cy="24.1" r="1.4"/>
+                        <circle cx="16" cy="27.5" r="2.2"/><circle cx="7.9" cy="24.1" r="1.4"/><circle cx="4.5" cy="16" r="2.2"/><circle cx="7.9" cy="7.9" r="1.4" class="bd-hot"/>
+                    </svg>
+                    <p class="brand-name">AZATHOTHLXL<span>SPACE</span></p>
+                    <p class="micro brand-sub">KNIGHT46.GITHUB.IO</p>
+                </div>
+                <p class="topbar-entry">
+                    <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M10 1 19 15H1z" class="te-tri"/><path d="M10 7 14 13H6z" class="te-core"/></svg>
+                    <span>ENTRY</span><strong data-stat="entries">0000</strong>
+                </p>
+                <p class="topbar-codes" id="topbar-codes" aria-hidden="true"></p>
+            </header>
+
+            <div class="hud-stage" id="hud-stage">
+                <canvas class="stage-terrain" id="stage-terrain" aria-hidden="true"></canvas>
+                <div class="stage-hatch" aria-hidden="true"></div>
+                <div class="stage-shade" aria-hidden="true"></div>
+                <div class="stage-sweep" aria-hidden="true"></div>
+                <div class="stage-grid" aria-hidden="true">
+                    <i class="grid-corner is-tl"></i><i class="grid-corner is-tr"></i><i class="grid-corner is-bl"></i><i class="grid-corner is-br"></i>
+                    <i class="grid-cross grid-cross-x"></i><i class="grid-cross grid-cross-y"></i>
+                    <i class="grid-marker grid-marker-x"></i><i class="grid-marker grid-marker-y"></i>
+                    <span class="grid-tag">SECTOR MAP · 12 × 7</span>
+                    <div class="grid-rows">
+                        <span style="--i:0">A</span><span style="--i:1">B</span><span style="--i:2">C</span><span style="--i:3">D</span><span style="--i:4">E</span><span style="--i:5">F</span><span style="--i:6">G</span>
                     </div>
+                    <div class="grid-cols">
+                        <span style="--i:0">1</span><span style="--i:1">2</span><span style="--i:2">3</span><span style="--i:3">4</span><span style="--i:4">5</span><span style="--i:5">6</span><span style="--i:6">7</span><span style="--i:7">8</span><span style="--i:8">9</span><span style="--i:9">10</span><span style="--i:10">11</span><span style="--i:11">12</span><span style="--i:12">13</span>
+                    </div>
+                </div>
 
-                    <div class="contact-grid">
-                        <a class="contact-card" href="mailto:AzathothLXL@outlook.com">
-                            <span class="info-label">Email</span>
-                            <strong>AzathothLXL@outlook.com</strong>
-                        </a>
-                        <a class="contact-card" href="https://github.com/knight46" target="_blank" rel="noreferrer">
-                            <span class="info-label">GitHub</span>
-                            <strong>github.com/knight46</strong>
-                        </a>
-                        <div class="contact-card">
-                            <span class="info-label">WeChat</span>
-                            <strong>AzathothLXL01</strong>
+                <section class="desktop-panel" id="desktop-panel" aria-label="Console overview">
+                    <div class="dp-head">
+                        <div class="dp-head-main">
+                            <span class="dp-label">SIGNAL <em>Rx</em></span>
+                            <span class="dp-title">AZATHOTHLXL'S SPACE</span>
+                            <span class="dp-ticks" aria-hidden="true"></span>
+                            <button class="chip chip-coral chip-button" type="button" data-open="blog">DECODE</button>
+                        </div>
+                        <div class="dp-head-side">
+                            <span class="dp-label">LOG CODE <em>Zx</em></span>
+                            <span class="dp-num">X1</span>
+                            <strong class="dp-num dp-num-hot" data-stat="articles">000</strong>
                         </div>
                     </div>
 
-                    <p class="contact-footnote">© <span id="year"></span> AzathothLXL. Built as a quiet place for notes, photos and research thoughts.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+                    <div class="dp-main">
+                        <div class="dp-spectrum"><canvas id="spectrum" aria-hidden="true"></canvas><span class="dp-fx-tag" id="spectrum-fx" aria-hidden="true">FX</span></div>
+                        <div class="dp-glyph" aria-hidden="true"><span id="glyph-a">N</span><i></i><span id="glyph-b">B</span></div>
+                    </div>
 
-    <div class="modal-shell" id="album-modal" hidden>
-        <button class="modal-backdrop" type="button" aria-label="关闭相册详情" data-close-album></button>
-        <button class="modal-nav modal-nav-prev" type="button" aria-label="查看上一条随笔" data-album-nav="prev">‹</button>
-        <button class="modal-nav modal-nav-next" type="button" aria-label="查看下一条随笔" data-album-nav="next">›</button>
-        <div class="glass-panel modal-window" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
-            <button class="modal-close" type="button" aria-label="关闭" data-close-album>×</button>
-            <div class="modal-media">
-                <img id="album-modal-image" alt="">
+                    <div class="dp-banner">
+                        <p class="banner-line"><span id="banner-text">A QUIET PLACE FOR NOTES</span><span class="banner-cursor" aria-hidden="true"></span></p>
+                    </div>
+
+                    <div class="dp-foot">
+                        <p class="dp-foot-label"><em>Wx</em> DATA BREAKDOWN <span class="dp-dots" aria-hidden="true"></span></p>
+                        <div class="dp-readouts">
+                            <div><span>ARTICLES</span><strong data-stat="articles">000</strong></div>
+                            <div><span>PHOTOS</span><strong data-stat="photos">000</strong></div>
+                            <div><span>LAST SYNC</span><strong data-stat="sync">----.--.--</strong></div>
+                            <div class="dp-actions">
+                                <button class="chip chip-coral chip-button" type="button" data-open="blog">BLOG</button>
+                                <button class="chip chip-cream chip-button" type="button" data-open="photos">PHOTO</button>
+                            </div>
+                        </div>
+                        <div class="dp-latest" id="dp-latest" aria-label="Latest articles"></div>
+                    </div>
+                </section>
+
+                <div class="window-layer" id="window-layer"></div>
             </div>
-            <div class="modal-content">
-                <p class="detail-date" id="album-modal-date"></p>
-                <h3 id="album-modal-title"></h3>
-                <div class="pill-row detail-pills" id="album-modal-tags"></div>
-                <article class="markdown-body" id="album-modal-markdown"></article>
-            </div>
-        </div>
+
+            <footer class="hud-bottombar">
+                <p class="bottom-hint micro">DRAG TITLE BAR TO MOVE · DOUBLE-CLICK TO MAXIMIZE · ESC RESTORES</p>
+                <button class="launcher" id="show-desktop" type="button" aria-label="Show desktop" title="Show desktop">
+                    <i></i><i></i><i></i><i></i>
+                </button>
+                <p class="bottom-readout micro"><span>CURSOR <b id="cursor-readout">--·--</b></span><span>VIEW <b id="viewport-size">0000×0000</b></span><span>WIN <b id="bottom-window-count">00</b></span></p>
+            </footer>
+        </main>
+
+        <!-- ============ RIGHT: window taskbar + feeds ============ -->
+        <aside class="hud-right" id="hud-right" aria-label="Open windows">
+            <section class="hud-block feeds-block">
+                <p class="feeds-title">WINDOWS</p>
+                <p class="feeds-count"><span>ACTIVE LINKS</span><strong id="window-count">0</strong></p>
+            </section>
+
+            <div class="taskbar" id="taskbar"></div>
+
+            <section class="hud-block legend-block">
+                <p class="legend"><span><i class="lg-dot"></i>ACTIVE</span><span><i class="lg-square"></i>MINIMIZED</span></p>
+            </section>
+
+            <section class="hud-block map-block">
+                <div class="chip-row chip-row-start"><span class="chip chip-coral">MAIN MAP</span><span>FEED</span></div>
+                <div class="minimap" id="minimap" aria-label="Window positions in the work area"></div>
+            </section>
+
+            <section class="hud-block gauge-block">
+                <div class="chip-row chip-row-start"><span class="chip">SCROLL</span><span>FEED</span></div>
+                <svg class="gauge" viewBox="0 0 160 92" aria-hidden="true">
+                    <path class="gauge-track" d="M14 82a66 66 0 0 1 132 0"/>
+                    <path class="gauge-fill" id="gauge-fill" d="M14 82a66 66 0 0 1 132 0" pathLength="100"/>
+                    <g class="gauge-ticks" id="gauge-ticks"></g>
+                    <line class="gauge-needle" id="gauge-needle" x1="80" y1="82" x2="80" y2="30"/>
+                    <circle class="gauge-hub" cx="80" cy="82" r="5"/>
+                </svg>
+                <p class="gauge-readout"><span id="gauge-label">NO FOCUS</span><strong><b id="gauge-value">000</b>%</strong></p>
+            </section>
+
+            <section class="hud-block clock-block">
+                <div class="chip-row chip-row-start"><span class="chip">LOCAL</span><span>TIME</span></div>
+                <p class="clock" id="local-clock">00:00:00</p>
+                <p class="micro" id="local-date">----.--.--</p>
+            </section>
+
+            <section class="hud-block link-block">
+                <a href="rss.xml" target="_blank" rel="noopener">RSS</a>
+                <a href="https://github.com/knight46" target="_blank" rel="noreferrer">GITHUB</a>
+                <button type="button" data-open="contact">MAIL</button>
+            </section>
+        </aside>
     </div>
 
+    <button class="taskbar-toggle" id="taskbar-toggle" type="button" aria-controls="hud-right" aria-expanded="false">
+        WINDOWS <strong id="taskbar-toggle-count">0</strong>
+    </button>
+    <button class="taskbar-scrim" id="taskbar-scrim" type="button" aria-label="Close window list" tabindex="-1"></button>
+
+    <!-- ============ Window content sources (cloned into windows) ============ -->
+    <div class="window-sources" hidden>
+        <section data-source="intro">
+            <div class="intro-view">
+                <div class="intro-id">
+                    <div class="intro-avatar"><img class="zoomable" src="./src/pictures/avatar.png" alt="AzathothLXL avatar" loading="lazy"></div>
+                    <dl class="spec-list">
+                        <div><dt>HANDLE</dt><dd>AzathothLXL</dd></div>
+                        <div><dt>STATUS</dt><dd class="is-hot">ONLINE</dd></div>
+                        <div><dt>FOCUS</dt><dd>HPC · CV · QC</dd></div>
+                        <div><dt>NODE</dt><dd>knight46.github.io</dd></div>
+                    </dl>
+                </div>
+                <div class="intro-copy">
+                    <p class="kicker">INTRO // PROFILE</p>
+                    <h1 class="intro-name">AzathothLXL</h1>
+                    <p class="intro-lead">High Performance Computing / Computer Vision / Quantum Chemistry Computing</p>
+                    <p class="intro-desc">
+                        这里整理我对高性能计算、视觉算法与计算化学的长期学习记录，也收纳一些生活照片和短随笔。
+                        主页会保持轻量、克制和可持续更新：技术内容放在文章里，日常片段留给相册。
+                    </p>
+                    <div class="data-lines">
+                        <p><span>FOCUS</span>HPC runtime / GPU communication / Computer Vision / Quantum Chemistry</p>
+                        <p><span>LIFE</span>拼胶 / 健身 / League of Legends / 随手拍</p>
+                        <p><span>SITE</span>一个持续更新的个人知识库与生活切片。</p>
+                    </div>
+                    <div class="action-row">
+                        <button class="hud-button is-primary" type="button" data-open="blog">OPEN BLOG</button>
+                        <button class="hud-button" type="button" data-open="photos">OPEN PHOTOS</button>
+                        <button class="hud-button" type="button" data-open="resume">RESUME</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section data-source="resume">
+            <div class="resume-view">
+                <div class="resume-title-row">
+                    <div>
+                        <p class="kicker">RESUME // RECORD</p>
+                        <h2 class="view-title">Research &amp; Engineering Profile</h2>
+                    </div>
+                    <button class="hud-button is-primary" type="button" data-open-resume-download>DOWNLOAD DETAILED CV</button>
+                </div>
+                <div class="resume-grid" aria-label="Resume summary">
+                    <div><span>Research</span><strong>HPC / GPU Acceleration / Scientific Computing</strong></div>
+                    <div><span>Education</span><strong>Hiroshima University / Chengdu University of Technology</strong></div>
+                    <div><span>Engineering</span><strong>C++ / CUDA / Python / Rust</strong></div>
+                </div>
+                <div class="resume-detail-grid" aria-label="Resume details">
+                    <section>
+                        <h3><em>01</em>RESEARCH FOCUS</h3>
+                        <ul>
+                            <li>高性能计算、GPU 加速与科学计算软件开发</li>
+                            <li>CUDA 后端实现、GPU memory layout、任务划分与 profiling</li>
+                            <li>深度学习系统、计算机视觉与量子化学计算工具链</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3><em>02</em>RESEARCH &amp; ENGINEERING</h3>
+                        <ul>
+                            <li>参与 GPU 加速量子化学能量计算相关科研项目</li>
+                            <li>负责 DFT/RKS 计算模块的 baseline、GPU 后端与性能优化流程</li>
+                            <li>围绕分块调度、CUDA streams、cuBLAS 与 batched GEMM 建设可验证的 HPC 模块</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3><em>03</em>INTERNSHIPS &amp; APPLIED DEV</h3>
+                        <ul>
+                            <li>参与汽车行业生成式 AI / RAG 应用开发，处理企业知识检索与问答场景</li>
+                            <li>参与工业视觉算法项目，覆盖数据处理、模型训练、部署验证与自动化脚本</li>
+                            <li>使用 PyTorch、OpenCV 与 Python 工具链支持模型迭代和页面展示优化</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3><em>04</em>OUTPUT &amp; HONORS</h3>
+                        <ul>
+                            <li>参与 SCI 期刊工业视觉检测论文工作，涉及工业视觉检测与低功耗部署</li>
+                            <li>参与开源科学计算项目中的 DFT 算法构建、GPU 加速与工程集成</li>
+                            <li>获得多项国家级 / 全国级竞赛奖项，并具备日语与英语能力证书</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="action-row">
+                    <button class="hud-button" type="button" data-open="blog">OPEN BLOG</button>
+                    <a class="hud-button" href="https://github.com/knight46" target="_blank" rel="noreferrer">GITHUB</a>
+                    <a class="hud-button" href="mailto:AzathothLXL@outlook.com">EMAIL</a>
+                </div>
+            </div>
+        </section>
+
+        <section data-source="contact">
+            <div class="contact-view">
+                <p class="kicker">CONTACT // COMM LINK</p>
+                <h2 class="view-title">Open a Channel</h2>
+                <p class="view-copy">欢迎交流技术、研究笔记、项目想法，或者单纯看看这个个人主页接下来会变成什么样。</p>
+                <div class="contact-grid">
+                    <a class="contact-card" href="mailto:AzathothLXL@outlook.com">
+                        <span>CH-01 · EMAIL</span>
+                        <strong>AzathothLXL@outlook.com</strong>
+                    </a>
+                    <a class="contact-card" href="https://github.com/knight46" target="_blank" rel="noreferrer">
+                        <span>CH-02 · GITHUB</span>
+                        <strong>github.com/knight46</strong>
+                    </a>
+                    <div class="contact-card">
+                        <span>CH-03 · WECHAT</span>
+                        <strong>AzathothLXL01</strong>
+                    </div>
+                </div>
+                <section class="friend-links" aria-labelledby="friend-links-title">
+                    <div class="friend-head">
+                        <h3 id="friend-links-title">FRIEND LINKS <em>// ALLIED NODES</em></h3>
+                        <span>01 NODE</span>
+                    </div>
+                    <div class="friend-grid">
+                        <a class="friend-card" href="https://usagisansesu.github.io/" target="_blank" rel="noopener noreferrer">
+                            <span class="friend-mark" aria-hidden="true">う</span>
+                            <span class="friend-body">
+                                <span class="friend-meta">NODE-01 · BLOG</span>
+                                <strong>うさうさ</strong>
+                                <span class="friend-url">usagisansesu.github.io</span>
+                                <span class="friend-desc">meta-GGA 量子化学优化 · Unity 引擎 · 游戏短评与生活随笔</span>
+                            </span>
+                            <span class="friend-go" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </section>
+                <p class="contact-footnote">© <span data-year></span> AzathothLXL. Built as a quiet place for notes, photos and research thoughts.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============ Overlays ============ -->
     <div class="image-fullscreen" id="image-fullscreen" hidden>
-        <button class="image-fullscreen-backdrop" type="button" aria-label="关闭全屏图片" data-close-fullscreen-image></button>
-        <button class="image-fullscreen-close" type="button" aria-label="关闭全屏图片" data-close-fullscreen-image>×</button>
+        <button class="image-fullscreen-backdrop" type="button" aria-label="Close image" data-close-fullscreen-image></button>
+        <button class="image-fullscreen-close" type="button" aria-label="Close image" data-close-fullscreen-image>×</button>
         <img id="image-fullscreen-img" alt="">
     </div>
 
     <div class="resume-download-modal" id="resume-download-modal" hidden>
-        <button class="resume-download-backdrop" type="button" aria-label="关闭详细简历下载窗口" data-close-resume-download></button>
-        <form class="glass-panel resume-download-window" id="resume-download-form" aria-labelledby="resume-download-title">
-            <button class="modal-close" type="button" aria-label="关闭" data-close-resume-download>×</button>
-            <p class="section-kicker">PRIVATE CV</p>
-            <h3 id="resume-download-title">详细简历 Download</h3>
-            <label class="resume-password-field">
-                <span>验证密码</span>
-                <input id="resume-password" type="password" inputmode="numeric" autocomplete="off" placeholder="请输入验证密码">
-            </label>
-            <p class="resume-password-note">密码请联系本人获取</p>
-            <p class="resume-download-status" id="resume-download-status" aria-live="polite"></p>
-            <button class="resume-confirm-button" type="submit">验证并下载</button>
+        <button class="resume-download-backdrop" type="button" aria-label="Close download dialog" data-close-resume-download></button>
+        <form class="resume-download-window" id="resume-download-form" aria-labelledby="resume-download-title">
+            <header class="win-bar win-bar-static">
+                <p class="win-kind">PRIVATE <em>Cv</em></p>
+                <p class="win-title" id="resume-download-title">Detailed CV Download</p>
+                <div class="win-controls">
+                    <button type="button" aria-label="Close" data-close-resume-download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                </div>
+            </header>
+            <div class="resume-download-body">
+                <label class="hud-search">
+                    <span class="hud-search-label">ACCESS CODE</span>
+                    <input id="resume-password" type="password" inputmode="numeric" autocomplete="off" placeholder="ENTER PASSWORD">
+                </label>
+                <p class="resume-password-note">Contact me to get the access code.</p>
+                <p class="resume-download-status" id="resume-download-status" aria-live="polite"></p>
+                <button class="hud-button is-primary resume-confirm-button" type="submit">VERIFY &amp; DOWNLOAD</button>
+            </div>
         </form>
     </div>
 
-    <script src="content-manifest.js?v=20261221082212"></script>
-    <script src="script.js?v=20261221082212"></script>
+    <script src="content-manifest.js?v=20261222213000"></script>
+    <script src="script.js?v=20261222213000"></script>
 </body>
 </html>

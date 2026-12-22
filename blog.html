@@ -6,6 +6,7 @@
     <title>Blog Detail | AzathothLXL</title>
     <meta name="description" content="AzathothLXL 的博客详情页。">
     <link rel="canonical" href="https://knight46.github.io/blog.html">
+    <meta name="theme-color" content="#070c0e">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AzathothLXL's Space">
     <meta property="og:title" content="Blog Detail | AzathothLXL">
@@ -17,48 +18,54 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap"
         rel="stylesheet"
     >
-    <link rel="stylesheet" href="style.css?v=20261221082212">
+    <link rel="stylesheet" href="style.css?v=20261222213000">
 </head>
-<body data-page="blog-detail">
+<body data-page="blog-detail" class="detail-body">
     <main class="detail-page">
-        <div class="container">
-            <div class="glass-panel detail-shell">
-                <div class="detail-topbar">
-                    <a class="ghost-button detail-back" href="./index.html#blogs">返回文章</a>
+        <div class="detail-frame">
+            <span class="win-fx" aria-hidden="true"></span>
+            <span class="win-fx-hud" aria-hidden="true"><i class="fx-tick-l"></i><i class="fx-tick-t"></i><i class="fx-tick-b"></i></span>
+            <header class="win-bar win-bar-static">
+                <p class="win-kind">ARTICLE <em>Rx</em></p>
+                <p class="win-title" id="detail-bar-title">LOADING ...</p>
+                <nav class="detail-nav" aria-label="Article navigation">
+                    <a class="hud-button" href="./index.html#blog">◂ CONSOLE</a>
+                    <a class="hud-button is-primary" id="detail-console-link" href="./index.html#blog">OPEN IN CONSOLE</a>
+                </nav>
+            </header>
+            <div class="win-rule" aria-hidden="true"></div>
+
+            <div class="win-body">
+                <div class="doc">
+                    <header class="doc-head">
+                        <p class="doc-meta"><span class="doc-date" id="detail-date">LOADING ...</span></p>
+                        <h1 class="doc-title" id="detail-title">正在加载文章</h1>
+                        <div class="tag-row" id="detail-tags"></div>
+                    </header>
+
+                    <figure class="doc-cover" id="detail-cover" hidden>
+                        <img id="detail-cover-image" alt="">
+                    </figure>
+
+                    <article class="markdown-body" id="detail-markdown">
+                        <p>文章内容加载中...</p>
+                    </article>
+                    <footer class="doc-end"><span>END OF TRANSMISSION</span></footer>
                 </div>
-
-                <header class="detail-header">
-                    <p class="detail-date" id="detail-date">Loading...</p>
-                    <h1 id="detail-title">正在加载文章</h1>
-                    <div class="pill-row detail-pills" id="detail-tags"></div>
-                </header>
-
-                <div class="detail-cover" id="detail-cover" hidden>
-                    <img id="detail-cover-image" alt="">
-                </div>
-
-                <article class="markdown-body detail-markdown" id="detail-markdown">
-                    <p>文章内容加载中...</p>
-                </article>
             </div>
         </div>
     </main>
 
-    <a class="floating-back" href="./index.html#blogs" aria-label="返回文章" title="返回文章">
-        <span class="floating-back-icon" aria-hidden="true">↩</span>
-        <span class="floating-back-text">文章</span>
-    </a>
-
     <div class="image-fullscreen" id="image-fullscreen" hidden>
-        <button class="image-fullscreen-backdrop" type="button" aria-label="关闭全屏图片" data-close-fullscreen-image></button>
-        <button class="image-fullscreen-close" type="button" aria-label="关闭全屏图片" data-close-fullscreen-image>×</button>
+        <button class="image-fullscreen-backdrop" type="button" aria-label="Close image" data-close-fullscreen-image></button>
+        <button class="image-fullscreen-close" type="button" aria-label="Close image" data-close-fullscreen-image>×</button>
         <img id="image-fullscreen-img" alt="">
     </div>
 
-    <script src="content-manifest.js?v=20261221082212"></script>
-    <script src="script.js?v=20261221082212"></script>
+    <script src="content-manifest.js?v=20261222213000"></script>
+    <script src="script.js?v=20261222213000"></script>
 </body>
 </html>
