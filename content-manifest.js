@@ -1,5 +1,5 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-12-22T11:48:25.211Z",
+    "generatedAt": "2026-12-22T12:03:49.998Z",
     "blogs": [
         {
             "slug": "Hopper DPX Dynamic Programming",
@@ -940,6 +940,9 @@ window.CONTENT_MANIFEST = {
                 "Conan"
             ],
             "image": "album/Shimane%20and%20Tottori%202026/conan-hokuei.jpg",
+            "images": [
+                "album/Shimane%20and%20Tottori%202026/conan-hokuei.jpg"
+            ],
             "markdown": "# 岛根与鸟取，留一点遗憾给下次\n\n这次去了岛根和鸟取。\n\n鸟取是《名侦探柯南》作者青山刚昌的故乡，沿途能遇见很多熟悉的柯南元素。站在这尊柯南像前，忽然有一种从漫画和动画里走进现实的感觉，也让这段山阴之旅多了一点特别的仪式感。\n\n原本还想去鸟取沙丘看日落，可惜行程没有赶上。没能看到夕阳落在沙丘上的样子，确实有点遗憾，不过也正好给下一次再来留下了理由。\n\n相比之下，岛根一路的风景完全超出了预期。海岸、山野和小城在阳光下都显得很开阔，路上的每一段景色都很舒服。岛根真的超级漂亮，是这趟旅行里最让人惊喜的地方。\n\n把这张照片留在随笔里，记下一次有惊喜、也有一点未完成的山阴之旅。"
         },
         {
@@ -954,6 +957,9 @@ window.CONTENT_MANIFEST = {
                 "Hiroshima"
             ],
             "image": "album/July%2031%20Sky%202026/july-31-sky.jpg",
+            "images": [
+                "album/July%2031%20Sky%202026/july-31-sky.jpg"
+            ],
             "markdown": "# 7月31日的天空\n\n7月31日傍晚，天空被晚霞一点点染开。\n\n蓝色还没有完全退去，粉色和橘色已经沿着云层铺了过来，远处的山和城市轮廓慢慢暗下去，路灯亮起来的时候，整个天空反而显得更清楚。\n\n以前在成都，很少能看见这样干净、开阔、层次分明的天空。很多时候抬头只是一片灰白，偶尔有光，也很快被云和雾气揉散。来到这里之后，才发现傍晚的天空原来也可以这么明亮、安静，像是一天快结束时留下的一点温柔。\n\n把这张照片放在这里，记下这个普通但很好看的黄昏。"
         },
         {
@@ -968,6 +974,9 @@ window.CONTENT_MANIFEST = {
                 "Japan"
             ],
             "image": "album/July%2027%20Birthday%20Malatang%202026/birthday-malatang.jpg",
+            "images": [
+                "album/July%2027%20Birthday%20Malatang%202026/birthday-malatang.jpg"
+            ],
             "markdown": "# 生日这天的麻辣烫\n\n7月27日，生日这天，在日本吃了一次麻辣烫。\n\n以前想到麻辣烫，总觉得它是很日常、很接地气的东西：热汤、辣油、丸子、蔬菜、面，最好再加一点随手拿的饮料。没想到到了日本，它居然换了一种画风，店里干净明亮，锅和餐具颜色也很醒目，端上来的时候甚至有点像被重新包装过的流行单品。\n\n更有意思的是，这边很多樱花妹也超爱吃麻辣烫。看着大家认真选菜、调辣度、拍照，再把一锅热气腾腾的麻辣烫当成今天的小确幸，忽然觉得这个东西也完成了一次奇妙的跨文化旅行。\n\n生日当天吃到这一碗，挺开心的。麻辣烫还是熟悉的麻辣烫，只是在日本，它突然多了一点时尚感。"
         },
         {
@@ -982,6 +991,9 @@ window.CONTENT_MANIFEST = {
                 "Strike Freedom"
             ],
             "image": "album/%E6%9A%AE%E5%85%89%E7%99%BD%E5%BC%BA%E8%A2%AD%E8%87%AA%E7%94%B1%E9%AB%98%E8%BE%BE/twilight-white-strike-freedom-gundam.png",
+            "images": [
+                "album/%E6%9A%AE%E5%85%89%E7%99%BD%E5%BC%BA%E8%A2%AD%E8%87%AA%E7%94%B1%E9%AB%98%E8%BE%BE/twilight-white-strike-freedom-gundam.png"
+            ],
             "markdown": "# 暮光白强袭自由高达\n\n这是前段时间拼好的暮光白强袭自由高达。\n\n相比常见配色，这套暮光白的观感会更冷静一些：大面积白色装甲压住了强袭自由本身很张扬的轮廓，透明蓝和银灰色细节则把机体的层次感慢慢托出来。展开背包和武装之后，整个姿态还是很有压迫感，但画面不会显得太吵。\n\n黑色背景下拍出来的效果也不错，白色装甲的边线、肩部和翼状单元的分件都更清楚。拼完之后回头看，这台机体最吸引人的地方大概就是这种反差：配色很安静，展开时却依然很有主角机的气势。"
         },
         {
@@ -996,6 +1008,9 @@ window.CONTENT_MANIFEST = {
                 "Spring"
             ],
             "image": "album/April%20Sakura%20in%20Japan/april-sakura-night.jpg",
+            "images": [
+                "album/April%20Sakura%20in%20Japan/april-sakura-night.jpg"
+            ],
             "markdown": "# 日本四月的夜樱\n\n四月的日本真的很适合看樱花。\n\n白天的樱花当然漂亮，柔软、明亮，像春天本身从枝头慢慢展开；但夜里的樱花又是另一种感觉。灯光从屋檐、庭院和路边一点点照上去，花瓣被映得发亮，树枝却还留在深色的夜空里，于是整棵树像忽然安静下来，只把最轻的部分交给人看。\n\n这种美不是很喧闹的。它更像是走在路上突然抬头，看见一树花正好盛开，然后心里很自然地停了一下：啊，原来四月已经走到这里了。\n\n日本四月的樱花真好看。哪怕只是夜里路过的一眼，也会让人想把它留下来。"
         },
         {
@@ -1010,6 +1025,9 @@ window.CONTENT_MANIFEST = {
                 "Cinema"
             ],
             "image": "album/Conan%20Movie%202026/conan-2026.jpg",
+            "images": [
+                "album/Conan%20Movie%202026/conan-2026.jpg"
+            ],
             "markdown": "# Conan Movie 2026\n\n去看了今年的《名侦探柯南》新剧场版。\n\n每年剧场版都有一种很固定的仪式感：海报、影院、片头熟悉的节奏，还有最后走出影厅时那种“今年也看过了”的确认感。\n\n这张图就留在随笔区，作为 2026 年的一枚小书签。"
         },
         {
@@ -1024,6 +1042,9 @@ window.CONTENT_MANIFEST = {
                 "Exchange"
             ],
             "image": "album/Fujitsu%20SRL%20Exchange%20Meeting%202025/fujitsu-srl-exchange-meeting-2025.jpg",
+            "images": [
+                "album/Fujitsu%20SRL%20Exchange%20Meeting%202025/fujitsu-srl-exchange-meeting-2025.jpg"
+            ],
             "markdown": "# 富士通 SRL 合作交流会\n\n2025 年 10 月 10 日，参加富士通 SRL 合作交流会。\n\n这次交流会聚集了来自多所知名大学的教授与学生，包括京都大学、东京科学大学、筑波大学、广岛大学等。大家围绕各自的研究进展进行汇报，也在讨论中交换了很多关于研究问题、技术路线和未来合作方向的想法。\n\n这种场合最有价值的地方，不只是正式报告本身，还有报告之间的提问、会后的讨论，以及不同背景的人在同一个问题上给出的不同视角。对研究来说，这些面对面的交流往往能把一些原本模糊的想法推得更清楚。\n\n最后一天结束后，晚上大家一起吃饭、喝酒、聊天。正式的议程结束了，但交流还在继续。把这张照片留在随笔里，记录一次很充实的合作交流经历。"
         },
         {
@@ -1038,6 +1059,9 @@ window.CONTENT_MANIFEST = {
                 "Hiroshima"
             ],
             "image": "album/Mazda%20HQ%20Internship%202025/mazda-hq-internship-gate-pass.jpg",
+            "images": [
+                "album/Mazda%20HQ%20Internship%202025/mazda-hq-internship-gate-pass.jpg"
+            ],
             "markdown": "# 马自达本社实习\n\n2025 年 9 月 25 日，去了马自达本社实习。\n\n这张临时通行证本身很普通，但对我来说它像一个很具体的坐标：那一天不是只在资料、论文和项目里理解工程，而是真的走进企业现场，去感受一家公司怎样组织产品、技术、流程和人。\n\n实习经历不一定会留下很多宏大的瞬间，更多时候是一些细节：桌面、工牌、会议、说明、路线，还有自己一边观察一边把很多想法慢慢对上的过程。\n\n把这张照片放在这里，纪念那段去马自达本社实习的经历。以后再回头看，希望还能想起当时那种新鲜、紧张，也有一点兴奋的心情。"
         }
     ]

@@ -220,11 +220,14 @@ async function readAlbum(folderName) {
     const folderPath = path.join(rootDir, "album", folderName);
     const entries = await fs.readdir(folderPath, { withFileTypes: true });
     const markdownEntry = entries.find((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".md"));
-    const imageEntry = entries.find(
-        (entry) => entry.isFile() && IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())
-    );
+    // Every image in the folder belongs to the set, in natural filename order (2.jpg before 10.jpg).
+    const images = entries
+        .filter((entry) => entry.isFile() && IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase()))
+        .map((entry) => entry.name)
+        .sort((left, right) => left.localeCompare(right, "en", { numeric: true }))
+        .map((name) => toUrlPath(path.join(folderPath, name)));
 
-    if (!markdownEntry || !imageEntry) {
+    if (!markdownEntry || !images.length) {
         return null;
     }
 
@@ -239,7 +242,8 @@ async function readAlbum(folderName) {
         date: attributes.date || new Date().toISOString().slice(0, 10),
         summary: attributes.summary || extractSummary(content, folderName),
         tags: normalizeTags(attributes.tags),
-        image: toUrlPath(path.join(folderPath, imageEntry.name)),
+        image: images[0],
+        images,
         markdown: content
     };
 }

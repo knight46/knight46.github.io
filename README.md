@@ -35,8 +35,10 @@ Photo essay entries are stored under:
 
 ```text
 album/<Entry Name>/note.md
-album/<Entry Name>/<image-file>
+album/<Entry Name>/<image-file>   # one or more
 ```
+
+All images in an entry's folder form one set, shown in a single window with left/right arrows that loop through them. They are ordered by filename (`01.jpg`, `02.jpg`, ...), and the first one is the cover. An entry with a single image shows no arrows.
 
 The browser reads generated content from:
 

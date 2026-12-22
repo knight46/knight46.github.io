@@ -3736,11 +3736,17 @@ function renderArticleInto(body, article) {
     fillArticleBody(body.querySelector(".markdown-body"), article);
 }
 
+function photoImages(item) {
+    return item.images && item.images.length ? item.images : [item.image];
+}
+
 function createPhotoCard(item, index) {
+    const shots = photoImages(item).length;
     return `
         <button class="photo-card" type="button" data-photo="${escapeHtml(item.slug)}">
             <span class="photo-thumb" data-frame="F-${pad(index + 1, 2)}">
                 <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+                ${shots > 1 ? `<span class="photo-count">${pad(shots, 2)} PHOTOS</span>` : ""}
             </span>
             <span class="photo-meta">${formatDate(item.date)}</span>
             <span class="photo-title">${escapeHtml(item.title)}</span>
@@ -3757,13 +3763,64 @@ function renderPhotoIndex(body) {
         : '<p class="empty-state">PHOTO ESSAYS ARE STILL BEING SORTED.</p>';
 }
 
+function renderPhotoFigure(item) {
+    const images = photoImages(item);
+    const image = `<img class="zoomable" src="${escapeHtml(images[0])}" alt="${escapeHtml(item.title)}">`;
+    if (images.length < 2) {
+        return `<figure class="photo-figure">${image}</figure>`;
+    }
+
+    return `
+        <figure class="photo-figure is-set" data-shot="0">
+            <div class="photo-stage">
+                ${image}
+                <button class="photo-arrow is-prev" type="button" data-shot-step="-1" aria-label="上一张照片"></button>
+                <button class="photo-arrow is-next" type="button" data-shot-step="1" aria-label="下一张照片"></button>
+            </div>
+            <figcaption class="photo-strip">
+                <span class="photo-ticks" aria-hidden="true">${images.map((_, i) => `<i${i ? "" : ' class="is-on"'}></i>`).join("")}</span>
+                <span class="photo-shot-count" aria-live="polite">01 / ${pad(images.length, 2)}</span>
+            </figcaption>
+        </figure>
+    `;
+}
+
+function preloadShots(images, index) {
+    [index + 1, index - 1].forEach((i) => {
+        new Image().src = images[(i + images.length) % images.length];
+    });
+}
+
+// Cycles through the photos of one set without leaving its window.
+function stepShot(button) {
+    const figure = button.closest(".photo-figure");
+    const slug = button.closest(".hud-window").dataset.windowId.replace(/^photo:/, "");
+    const item = manifest.album.find((entry) => entry.slug === slug);
+    if (!item) {
+        return;
+    }
+
+    const images = photoImages(item);
+    const next = (Number(figure.dataset.shot) + Number(button.dataset.shotStep) + images.length) % images.length;
+    const image = figure.querySelector("img");
+    const settle = () => figure.classList.remove("is-loading");
+
+    figure.dataset.shot = next;
+    figure.classList.add("is-loading");
+    image.onload = settle;
+    image.onerror = settle;
+    image.src = images[next];
+    image.alt = `${item.title} (${next + 1}/${images.length})`;
+    figure.querySelector(".photo-shot-count").textContent = `${pad(next + 1, 2)} / ${pad(images.length, 2)}`;
+    figure.querySelectorAll(".photo-ticks i").forEach((tick, i) => tick.classList.toggle("is-on", i === next));
+    preloadShots(images, next);
+}
+
 function renderPhotoInto(body, item, index) {
     const total = manifest.album.length;
     body.innerHTML = `
         <div class="photo-view">
-            <figure class="photo-figure">
-                <img class="zoomable" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">
-            </figure>
+            ${renderPhotoFigure(item)}
             <div class="photo-text">
                 <p class="doc-meta">
                     <span class="doc-date">${formatDate(item.date)}</span>
@@ -3782,6 +3839,11 @@ function renderPhotoInto(body, item, index) {
         </div>
     `;
     typesetMath(body);
+
+    const images = photoImages(item);
+    if (images.length > 1) {
+        preloadShots(images, 0);
+    }
 }
 
 const CORE_WINDOWS = {
@@ -4321,8 +4383,13 @@ function initHud() {
     });
 
     document.addEventListener("click", (event) => {
-        const trigger = event.target.closest("[data-open], [data-article], [data-photo], [data-photo-step]");
+        const trigger = event.target.closest("[data-open], [data-article], [data-photo], [data-photo-step], [data-shot-step]");
         if (!trigger) {
+            return;
+        }
+
+        if (trigger.hasAttribute("data-shot-step")) {
+            stepShot(trigger);
             return;
         }
 
@@ -4353,13 +4420,20 @@ function initHud() {
             return;
         }
 
+        const lightbox = document.getElementById("image-fullscreen");
+        if (lightbox && !lightbox.hidden) {
+            return;
+        }
+
         const focused = wm.focused();
         if (!focused || !focused.id.startsWith("photo:")) {
             return;
         }
 
         const step = event.key === "ArrowLeft" ? "-1" : "1";
-        const button = focused.el.querySelector(`[data-photo-step="${step}"]`);
+        // Arrow keys page through the set; a single-photo entry steps to the next entry instead.
+        const button = focused.el.querySelector(`[data-shot-step="${step}"]`)
+            || focused.el.querySelector(`[data-photo-step="${step}"]`);
         if (button) {
             button.click();
         }

@@ -2805,6 +2805,17 @@ a.contact-card:hover {
     color: var(--cyan-bright);
 }
 
+.photo-count {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 5px;
+    background: rgba(4, 10, 12, 0.8);
+    font: 10px/1.2 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: var(--cream);
+}
+
 .photo-meta {
     font: 11px/1 var(--font-mono);
     letter-spacing: 0.08em;
@@ -2847,6 +2858,107 @@ a.contact-card:hover {
     max-height: 72vh;
     object-fit: contain;
     cursor: var(--cur-zoom-in);
+}
+
+/* A set of photos: fixed stage, so the arrows stay put while the photos change. */
+.photo-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    max-height: 72vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.photo-stage img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    transition: opacity 0.18s;
+}
+
+.photo-figure.is-loading .photo-stage img {
+    opacity: 0.35;
+}
+
+.photo-arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 64px;
+    margin-top: -32px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: rgba(4, 10, 12, 0.72);
+    color: var(--cyan-bright);
+    cursor: var(--cur-pointer);
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.photo-arrow.is-prev {
+    left: 8px;
+}
+
+.photo-arrow.is-next {
+    right: 8px;
+}
+
+.photo-arrow::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border: solid currentColor;
+    border-width: 2px 0 0 2px;
+    transform: translateX(3px) rotate(-45deg);
+}
+
+.photo-arrow.is-next::before {
+    transform: translateX(-3px) rotate(135deg);
+}
+
+.photo-arrow:hover,
+.photo-arrow:focus-visible {
+    border-color: var(--cyan-bright);
+    background: rgba(30, 90, 99, 0.88);
+    color: #fff;
+    outline: none;
+}
+
+.photo-arrow:active {
+    border-color: var(--coral);
+    color: var(--coral);
+}
+
+.photo-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 4px 4px;
+}
+
+.photo-ticks {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+}
+
+.photo-ticks i {
+    flex: 1;
+    height: 3px;
+    background: var(--line-soft);
+    transition: background 0.18s;
+}
+
+.photo-ticks i.is-on {
+    background: var(--coral);
+}
+
+.photo-shot-count {
+    font: 12px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: var(--cyan-bright);
 }
 
 .photo-nav {
