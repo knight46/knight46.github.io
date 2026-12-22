@@ -1,5 +1,5 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-12-22T09:09:11.212Z",
+    "generatedAt": "2026-12-22T11:48:25.211Z",
     "blogs": [
         {
             "slug": "Hopper DPX Dynamic Programming",
