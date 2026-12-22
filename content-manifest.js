@@ -1,5 +1,5 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-12-22T12:42:14.454Z",
+    "generatedAt": "2026-12-22T12:49:35.181Z",
     "blogs": [
         {
             "slug": "Hopper DPX Dynamic Programming",
@@ -927,6 +927,30 @@ window.CONTENT_MANIFEST = {
         }
     ],
     "album": [
+        {
+            "slug": "Ishigaki Island 2026",
+            "title": "石垣岛风景",
+            "date": "2026-11-28",
+            "summary": "借着来石垣岛出差的机会，抽空快速环岛打卡，浅浅旅游了一下。",
+            "tags": [
+                "Album",
+                "Travel",
+                "Ishigaki",
+                "Okinawa"
+            ],
+            "image": "album/Ishigaki%20Island%202026/01-fusaki-angel-pier.png",
+            "images": [
+                "album/Ishigaki%20Island%202026/01-fusaki-angel-pier.png",
+                "album/Ishigaki%20Island%202026/02-angel-pier.png",
+                "album/Ishigaki%20Island%202026/03-clouds-from-plane.png",
+                "album/Ishigaki%20Island%202026/04-island-goat.png",
+                "album/Ishigaki%20Island%202026/05-stalactite-cave-entrance.png",
+                "album/Ishigaki%20Island%202026/06-stalactite-cave-lights.png",
+                "album/Ishigaki%20Island%202026/07-stalactite-cave-purple.png",
+                "album/Ishigaki%20Island%202026/08-port-boxer-statue.png"
+            ],
+            "markdown": "# 石垣岛风景\n\n借着来石垣岛出差的机会，抽空快速环岛打卡，浅浅旅游了一下。\n\n海边、钟乳洞、路上遇到的小羊，还有回程飞机上看到的云。行程很赶，但也算把石垣岛大致转了一圈。\n\n先把这几张照片放在这里。"
+        },
         {
             "slug": "CANDAR 2026 Conference",
             "title": "参加CANDAR学会记录",
