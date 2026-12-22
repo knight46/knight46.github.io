@@ -1,5 +1,5 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-12-22T12:03:49.998Z",
+    "generatedAt": "2026-12-22T12:22:16.710Z",
     "blogs": [
         {
             "slug": "Hopper DPX Dynamic Programming",
@@ -927,6 +927,26 @@ window.CONTENT_MANIFEST = {
         }
     ],
     "album": [
+        {
+            "slug": "CANDAR 2026 Conference",
+            "title": "参加CANDAR学会记录",
+            "date": "2026-11-24",
+            "summary": "参加 CANDAR 2026，记录参会、PDAA Best Paper Award 获奖证书与颁奖现场。",
+            "tags": [
+                "Album",
+                "Research",
+                "Conference",
+                "CANDAR",
+                "PDAA"
+            ],
+            "image": "album/CANDAR%202026%20Conference/01-speaker-badge.png",
+            "images": [
+                "album/CANDAR%202026%20Conference/01-speaker-badge.png",
+                "album/CANDAR%202026%20Conference/02-best-paper-certificate.png",
+                "album/CANDAR%202026%20Conference/03-award-ceremony.png"
+            ],
+            "markdown": "# 参加CANDAR学会记录\n\n2026 年 11 月 24 日，来到冲绳石垣岛参加 CANDAR 2026。\n\n这次会议围绕论文《Anchored Incremental Exchange-Correlation Matrix Construction for GPU Kohn-Sham DFT》进行了交流，也留下了参会证、PDAA Best Paper Award 获奖证书和颁奖现场的照片。\n\n把这组三张照片放在这里，记录一次与 GPU 加速量子化学研究有关、也很有纪念意义的学会经历。"
+        },
         {
             "slug": "Shimane and Tottori 2026",
             "title": "岛根与鸟取，留一点遗憾给下次",
