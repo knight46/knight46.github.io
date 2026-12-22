@@ -897,8 +897,107 @@ function articleCoverDuplicatesBody(article) {
         return true;
     }
 
-    const firstMarkdownImage = article.markdown.match(/!\[[^\]]*\]\(([^)]+)\)/)?.[1] || "";
+    // Precomputed by the build so the cover can be decided before the body is loaded.
+    if (typeof article.coverInBody === "boolean") {
+        return article.coverInBody;
+    }
+
+    const firstMarkdownImage = String(article.markdown || "").match(/!\[[^\]]*\]\(([^)]+)\)/)?.[1] || "";
     return decodeURIComponent(firstMarkdownImage) === decodeURIComponent(article.coverImage);
+}
+
+function articleReadingStats(article) {
+    return Number.isFinite(article.readingMinutes) ? `≈${article.readingMinutes} MIN READ` : readingStats(article.markdown);
+}
+
+/* =====================================================================
+   Article bodies: the manifest only carries metadata; each article's
+   Markdown lives in blogs/<slug>/content.js and is injected on demand.
+   ===================================================================== */
+
+const articleBodyRequests = new Map();
+
+function loadArticleBody(article) {
+    if (typeof article.markdown === "string") {
+        return Promise.resolve(article.markdown);
+    }
+    if (!article.content) {
+        return Promise.reject(new Error(`No body file listed for "${article.slug}".`));
+    }
+
+    if (!articleBodyRequests.has(article.slug)) {
+        // A <script> (rather than fetch) keeps working when the site is opened from file://.
+        const request = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = article.content;
+            script.async = true;
+            script.onload = () => {
+                script.remove();
+                const entry = (window.CONTENT_POSTS || {})[article.slug];
+                if (entry && typeof entry.markdown === "string") {
+                    article.markdown = entry.markdown;
+                    resolve(entry.markdown);
+                } else {
+                    reject(new Error(`Body file for "${article.slug}" did not register any Markdown.`));
+                }
+            };
+            script.onerror = () => {
+                script.remove();
+                reject(new Error(`Could not load ${article.content}.`));
+            };
+            document.head.appendChild(script);
+        });
+        // Forget failures so a retry goes back to the network.
+        request.catch(() => articleBodyRequests.delete(article.slug));
+        articleBodyRequests.set(article.slug, request);
+    }
+    return articleBodyRequests.get(article.slug);
+}
+
+function prefetchArticle(slug) {
+    const article = manifest.blogs.find((item) => item.slug === slug);
+    if (article) {
+        loadArticleBody(article).catch(() => {});
+    }
+}
+
+const ARTICLE_LOADING_HTML = `
+    <div class="doc-loading" role="status">
+        <span class="doc-loading-bar" aria-hidden="true"><i></i></span>
+        <span>DECODING SIGNAL · 正文加载中</span>
+        <span class="doc-loading-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+`;
+
+// Shows a loading strip, then renders the article body into `target` once it arrives.
+function fillArticleBody(target, article) {
+    target.setAttribute("aria-busy", "true");
+    target.innerHTML = ARTICLE_LOADING_HTML;
+
+    loadArticleBody(article).then(
+        (markdown) => {
+            if (!target.isConnected) {
+                return;
+            }
+            target.innerHTML = renderMarkdown(stripLeadingTitle(markdown, article.title));
+            target.removeAttribute("aria-busy");
+            typesetMath(target);
+        },
+        (error) => {
+            console.error(error);
+            if (!target.isConnected) {
+                return;
+            }
+            target.removeAttribute("aria-busy");
+            target.innerHTML = `
+                <div class="doc-load-error" role="alert">
+                    <p>SIGNAL LOST · 正文加载失败，请检查网络后重试。</p>
+                    <button class="hud-button" type="button" data-retry-article>RETRY</button>
+                </div>
+            `;
+            target.querySelector("[data-retry-article]").addEventListener("click", () => fillArticleBody(target, article));
+        }
+    );
 }
 
 /* =====================================================================
@@ -3630,11 +3729,11 @@ function renderArticleInto(body, article) {
                 ${renderTagRow(article.tags)}
             </header>
             ${showCover ? `<figure class="doc-cover"><img src="${escapeHtml(article.coverImage)}" alt="${escapeHtml(article.title)}"></figure>` : ""}
-            <article class="markdown-body">${renderMarkdown(stripLeadingTitle(article.markdown, article.title))}</article>
+            <article class="markdown-body"></article>
             <footer class="doc-end"><span>END OF TRANSMISSION</span></footer>
         </div>
     `;
-    typesetMath(body);
+    fillArticleBody(body.querySelector(".markdown-body"), article);
 }
 
 function createPhotoCard(item, index) {
@@ -3714,7 +3813,7 @@ function openArticle(wm, slug) {
         title: article.title,
         tag: article.category || "NOTE",
         size: "large",
-        status: `${formatDate(article.date)} · ${readingStats(article.markdown)}`,
+        status: `${formatDate(article.date)} · ${articleReadingStats(article)}`,
         render: (body) => renderArticleInto(body, article)
     });
 }
@@ -4205,6 +4304,22 @@ function initHud() {
 
     escapeHandlers.push(() => wm.handleEscape());
 
+    // Hovering an article row for a moment (or focusing it) starts loading its body early.
+    let prefetchTimer = 0;
+    document.addEventListener("pointerover", (event) => {
+        const trigger = event.target.closest("[data-article]");
+        window.clearTimeout(prefetchTimer);
+        if (trigger) {
+            prefetchTimer = window.setTimeout(() => prefetchArticle(trigger.dataset.article), 140);
+        }
+    }, { passive: true });
+    document.addEventListener("focusin", (event) => {
+        const trigger = event.target.closest("[data-article]");
+        if (trigger) {
+            prefetchArticle(trigger.dataset.article);
+        }
+    });
+
     document.addEventListener("click", (event) => {
         const trigger = event.target.closest("[data-open], [data-article], [data-photo], [data-photo-step]");
         if (!trigger) {
@@ -4311,8 +4426,7 @@ function renderBlogDetail() {
     if (barTitle) barTitle.textContent = article.title;
     dateTarget.textContent = formatDate(article.date);
     renderTagPills(tagsTarget, article.tags, article.category);
-    markdownTarget.innerHTML = renderMarkdown(stripLeadingTitle(article.markdown, article.title));
-    typesetMath(markdownTarget);
+    fillArticleBody(markdownTarget, article);
 
     if (consoleLink) {
         consoleLink.href = `./index.html?article=${encodeURIComponent(article.slug)}`;

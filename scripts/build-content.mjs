@@ -1,8 +1,12 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
 const rootDir = process.cwd();
 const outputFile = path.join(rootDir, "content-manifest.js");
+// Each article's Markdown body is emitted next to its source (blogs/<Post Name>/content.js)
+// and loaded on demand, so the manifest the home page loads stays small.
+const BLOG_BODY_FILE = "content.js";
 const siteUrl = "https://knight46.github.io";
 const rssFile = path.join(rootDir, "rss.xml");
 const sitemapFile = path.join(rootDir, "sitemap.xml");
@@ -141,6 +145,33 @@ function extractFirstMarkdownImage(markdown) {
     return match?.[1] || "";
 }
 
+function safeDecode(value) {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
+}
+
+// Same estimate as readingStats() in script.js: CJK characters + Latin words, code and images excluded.
+function readingMinutes(markdown) {
+    const text = String(markdown || "")
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
+    const cjk = (text.match(/[\u3400-\u9fff]/g) || []).length;
+    const words = (text.replace(/[\u3400-\u9fff]/g, " ").match(/[A-Za-z0-9_]+/g) || []).length;
+    return Math.max(1, Math.round(cjk / 400 + words / 230));
+}
+
+function contentHash(value) {
+    return createHash("sha1").update(value).digest("hex").slice(0, 10);
+}
+
+// Registers one article body; the page injects this script only when the article is opened.
+function buildBlogBody(blog) {
+    return `(window.CONTENT_POSTS = window.CONTENT_POSTS || {})[${JSON.stringify(blog.slug)}] = ${JSON.stringify({ markdown: blog.markdown })};\n`;
+}
+
 async function readBlog(folderName) {
     const folderPath = path.join(rootDir, "blogs", folderName);
     const entries = await fs.readdir(folderPath, { withFileTypes: true });
@@ -156,7 +187,8 @@ async function readBlog(folderName) {
     const { attributes, body } = parseFrontMatter(rawMarkdown);
     const content = rewriteRelativeMarkdownPaths(body, folderPath);
 
-    let coverImage = extractFirstMarkdownImage(content);
+    const firstImage = extractFirstMarkdownImage(content);
+    let coverImage = firstImage;
     if (picDir) {
         const picEntries = await fs.readdir(path.join(folderPath, picDir.name), { withFileTypes: true });
         const imageEntry = picEntries.find(
@@ -175,6 +207,11 @@ async function readBlog(folderName) {
         summary: attributes.summary || extractSummary(content, folderName),
         tags: normalizeTags(attributes.tags),
         coverImage,
+        // True when the cover is just the body's first figure, so readers don't see it twice.
+        coverInBody: !coverImage || safeDecode(firstImage) === safeDecode(coverImage),
+        readingMinutes: readingMinutes(content),
+        content: `${toUrlPath(path.join(folderPath, BLOG_BODY_FILE))}?v=${contentHash(content)}`,
+        bodyPath: path.join(folderPath, BLOG_BODY_FILE),
         markdown: content
     };
 }
@@ -312,9 +349,12 @@ async function buildManifest() {
     const album = (await Promise.all(albumFolders.map(readAlbum))).filter(Boolean).sort(sortByDateDescending);
     const generatedAt = new Date();
 
+    await Promise.all(blogs.map((blog) => fs.writeFile(blog.bodyPath, buildBlogBody(blog), "utf8")));
+
+    // Album notes are a few hundred bytes each, so they stay inline in the manifest.
     const manifest = {
         generatedAt: generatedAt.toISOString(),
-        blogs,
+        blogs: blogs.map(({ markdown, bodyPath, ...meta }) => meta),
         album
     };
 
@@ -326,7 +366,7 @@ async function buildManifest() {
     await updateAssetVersions(buildAssetVersion(generatedAt));
 
     console.log(
-        `Generated ${path.basename(outputFile)}, ${path.basename(rssFile)}, ${path.basename(sitemapFile)}, ${path.basename(robotsFile)}, and refreshed asset versions with ${blogs.length} blog(s) and ${album.length} album item(s).`
+        `Generated ${path.basename(outputFile)}, ${blogs.length} article body file(s) (blogs/*/${BLOG_BODY_FILE}), ${path.basename(rssFile)}, ${path.basename(sitemapFile)}, ${path.basename(robotsFile)}, and refreshed asset versions with ${blogs.length} blog(s) and ${album.length} album item(s).`
     );
 }
 
