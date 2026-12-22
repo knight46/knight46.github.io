@@ -2937,9 +2937,11 @@ function setupVisuals() {
         bindCycle(waveCanvas, slot);
     }
 
+    // On phones an open window covers the whole stage, so drawing behind it only burns battery.
+    const compact = window.matchMedia(COMPACT_QUERY);
     const frame = (now) => {
         rafId = window.requestAnimationFrame(frame);
-        if (now - lastFrame < 40) {
+        if (now - lastFrame < 40 || (compact.matches && document.body.classList.contains("has-windows"))) {
             return;
         }
         lastFrame = now;

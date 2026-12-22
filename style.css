@@ -4160,89 +4160,237 @@ body.detail-body {
     }
 }
 
+/* =====================================================================
+   Phones & small tablets (≤900px): the three desktop columns collapse
+   into one scrolling console page; windows open full-screen on top.
+   ===================================================================== */
+
 @media (max-width: 900px) {
     body.hud-body {
         overflow: auto;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* A full-screen window covers the page; keep the page behind it still. */
+    body.hud-body.has-windows {
+        overflow: hidden;
     }
 
     .hud-shell {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
         height: auto;
         min-height: 100vh;
-        padding: 14px 16px 80px;
+        min-height: 100dvh;
+        padding: 0 16px calc(72px + env(safe-area-inset-bottom));
     }
 
+    /* Flatten the desktop columns so the blocks can be re-sequenced for a phone. */
     .hud-left,
-    .hud-right {
-        overflow: visible;
-    }
-
-    .hud-left {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 14px;
-    }
-
-    .status-block,
-    .user-block,
-    .mission,
-    .hud-nav,
-    .comm-block {
-        grid-column: 1 / -1;
-    }
-
-    .user-block {
-        display: none;
-    }
-
-    .hud-nav {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 6px;
-    }
-
-    .nav-row {
-        grid-template-columns: minmax(0, 1fr) 30px;
-        border: 1px solid var(--line-faint);
-    }
-
-    .nav-sep,
-    .nav-value {
-        display: none;
-    }
-
-    .nav-icon svg {
-        width: 28px;
-        height: 28px;
-    }
-
     .hud-center {
-        grid-template-rows: auto auto auto;
+        display: contents;
     }
+
+    .hud-topbar { order: 0; }
+    .status-block { order: 1; }
+    .user-block { order: 2; }
+    .mission { order: 3; }
+    .hud-nav { order: 4; }
+    .hud-stage { order: 5; }
+    .comm-block { order: 6; }
+
+    .hud-bottombar {
+        display: none;
+    }
+
+    /* ---------- Sticky header ---------- */
 
     .hud-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
         grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        min-height: 52px;
+        margin: 0 -16px;
+        padding: 8px 16px;
+        border-top: 0;
+        background: rgba(5, 11, 13, 0.93);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand-dots {
+        width: 26px;
+        height: 26px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+        letter-spacing: 0.14em;
     }
 
     .brand-sub,
-    .bottom-hint,
-    .bottom-readout {
+    .topbar-codes {
         display: none;
     }
 
-    .hud-bottombar {
-        grid-template-columns: 1fr;
-        justify-items: center;
+    .topbar-entry {
+        gap: 8px;
+        font-size: 14px;
+        letter-spacing: 0.14em;
     }
 
+    .topbar-entry svg {
+        width: 16px;
+        height: 13px;
+    }
+
+    /* ---------- Identity strip ---------- */
+
+    .status-block {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "id clock"
+            "line line"
+            "meta meta";
+        align-items: center;
+        column-gap: 14px;
+    }
+
+    .status-row {
+        grid-area: id;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .brand-mark {
+        width: 42px;
+        height: 42px;
+    }
+
+    .status-word {
+        margin-top: 2px;
+        font-size: 28px;
+    }
+
+    .status-clock {
+        grid-area: clock;
+        font-size: 22px;
+    }
+
+    .status-timeline {
+        grid-area: line;
+        margin: 12px 0 8px;
+    }
+
+    .status-block > .micro-split {
+        grid-area: meta;
+        margin: 0;
+    }
+
+    .user-row {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .user-wave {
+        height: 56px;
+    }
+
+    /* ---------- Channel tiles ---------- */
+
+    .hud-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .nav-row {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        gap: 10px;
+        min-height: 62px;
+        padding: 10px 12px;
+        border: 1px solid var(--line-soft);
+        border-left: 2px solid var(--cyan-deep);
+        background: linear-gradient(135deg, rgba(86, 208, 220, 0.06), transparent 60%);
+    }
+
+    .nav-row:active {
+        border-color: var(--cyan);
+        background: rgba(86, 208, 220, 0.16);
+    }
+
+    .nav-row.is-open {
+        border-left-color: var(--coral);
+    }
+
+    /* An odd tile out (CONTACT) spans the full row. */
+    .nav-row:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .nav-icon {
+        order: -1;
+    }
+
+    .nav-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .nav-text {
+        min-width: 0;
+    }
+
+    .nav-label {
+        font-size: 16px;
+        letter-spacing: 0.12em;
+    }
+
+    .nav-sub {
+        margin-top: 5px;
+        overflow: hidden;
+        font-size: 8.5px;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .nav-sep {
+        display: none;
+    }
+
+    .nav-value {
+        align-self: start;
+        font-size: 12px;
+        color: var(--text-dim);
+    }
+
+    /* ---------- Stage: edge-to-edge, the panel flows instead of floating ---------- */
+
     .hud-stage {
-        min-height: 560px;
+        min-height: 0;
+        margin: 4px -16px 0;
+        padding: 30px 14px 26px;
+        border-right: 0;
+        border-left: 0;
     }
 
     .desktop-panel {
-        width: calc(100% - 24px);
+        position: relative;
+        top: auto;
+        left: auto;
+        width: auto;
+        max-height: none;
+        padding: 12px 12px 14px;
+        transform: none;
     }
 
     .dp-head {
@@ -4251,6 +4399,32 @@ body.detail-body {
 
     .dp-head-side {
         display: none;
+    }
+
+    .dp-main {
+        grid-template-columns: minmax(0, 1fr) 68px;
+        margin-top: 12px;
+    }
+
+    .dp-spectrum {
+        height: clamp(150px, 46vw, 260px);
+    }
+
+    .dp-glyph {
+        gap: 6px;
+        font-size: 44px;
+    }
+
+    /* Let long banner phrases wrap onto two big lines instead of being cut off. */
+    .banner-line {
+        display: block;
+        min-height: 2.4em;
+        white-space: normal;
+        font-size: min(7.4cqi, 34px);
+    }
+
+    .banner-cursor {
+        vertical-align: -0.08em;
     }
 
     .dp-foot {
@@ -4271,7 +4445,18 @@ body.detail-body {
         justify-content: flex-start;
     }
 
-    /* On phones the work area is part of a scrolling page, so windows take the viewport. */
+    .hud-search input {
+        font-size: 16px; /* ≥16px stops iOS zooming into the field on focus */
+    }
+
+    /* ---------- Windows: full screen, thumb-sized controls ---------- */
+
+    .hud-window {
+        min-width: 0;
+        min-height: 0;
+        resize: none;
+    }
+
     .hud-window.is-fullscreen {
         position: fixed;
         inset: 0 !important;
@@ -4279,13 +4464,50 @@ body.detail-body {
         border: 0;
     }
 
-    .map-block {
-        display: none;
+    .win-bar {
+        gap: 10px;
+        min-height: 54px;
+        padding: 6px 6px 6px 14px;
+    }
+
+    .win-kind {
+        font-size: 13px;
+    }
+
+    .win-title {
+        font-size: 14px;
+    }
+
+    .win-controls {
+        gap: 6px;
+    }
+
+    .win-controls button {
+        width: 42px;
+        height: 40px;
+    }
+
+    .win-controls svg {
+        width: 14px;
+        height: 14px;
     }
 
     .win-controls [data-win-action="fullscreen"] {
         display: none;
     }
+
+    /* Leaves room for the docked WINDOWS button on the right. */
+    .win-status {
+        align-items: center;
+        min-height: calc(44px + env(safe-area-inset-bottom));
+        padding: 0 150px env(safe-area-inset-bottom) 14px;
+    }
+
+    .map-block {
+        display: none;
+    }
+
+    /* ---------- Window list drawer ---------- */
 
     .hud-right {
         position: fixed;
@@ -4294,7 +4516,7 @@ body.detail-body {
         bottom: 0;
         z-index: 980;
         width: min(330px, 86vw);
-        padding: 18px 16px;
+        padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
         overflow-y: auto;
         border-left: 1px solid var(--line);
         background: rgba(5, 12, 14, 0.98);
@@ -4313,12 +4535,12 @@ body.detail-body {
     .taskbar-toggle {
         position: fixed;
         right: 14px;
-        bottom: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
         z-index: 970;
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        height: 40px;
+        height: 42px;
         padding: 0 14px;
         border: 1px solid var(--line);
         background: rgba(5, 13, 16, 0.95);
@@ -4326,6 +4548,17 @@ body.detail-body {
         letter-spacing: 0.16em;
         color: var(--cyan-bright);
         cursor: var(--cur-pointer);
+    }
+
+    /* With a window open, the button docks into that window's status strip. */
+    body.has-windows .taskbar-toggle {
+        right: 0;
+        bottom: 0;
+        height: calc(44px + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        border-width: 1px 0 0 1px;
+        border-color: var(--line-soft);
+        background: #071216;
     }
 
     .taskbar-toggle strong {
@@ -4348,34 +4581,24 @@ body.detail-body {
     }
 }
 
+/* Small tablets: three tiles per row, the odd one out spans two. */
+@media (min-width: 600px) and (max-width: 900px) {
+    .hud-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .nav-row:last-child:nth-child(odd) {
+        grid-column: auto / span 2;
+    }
+}
+
 @media (max-width: 520px) {
-    .status-word {
-        font-size: 30px;
-    }
-
-    .status-clock {
-        font-size: 24px;
-    }
-
-    .brand-name {
-        font-size: 15px;
-        letter-spacing: 0.14em;
-    }
-
     .brand-name span {
         display: none;
     }
 
     .detail-nav .is-primary {
         display: none;
-    }
-
-    .topbar-entry {
-        font-size: 15px;
-    }
-
-    .hud-stage {
-        min-height: 620px;
     }
 
     .dp-head-main .dp-title,
@@ -4393,6 +4616,28 @@ body.detail-body {
 
     .dp-latest-date {
         display: none;
+    }
+}
+
+@media (max-width: 370px) {
+    .nav-value {
+        display: none;
+    }
+
+    .status-word {
+        font-size: 24px;
+    }
+
+    .status-clock {
+        font-size: 19px;
+    }
+}
+
+/* Touch screens: the effect tag says "tap" instead of waiting for a hover. */
+@media (hover: none) {
+    .dp-fx-tag::after {
+        content: " · TAP ▸";
+        color: var(--coral);
     }
 }
 
