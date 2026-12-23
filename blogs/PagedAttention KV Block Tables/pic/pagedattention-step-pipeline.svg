@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1120" viewBox="0 0 1000 1120" role="img" aria-labelledby="title desc">
+  <title id="title">PagedAttention decode-step pipeline</title>
+  <desc id="desc">A vertical pipeline from scheduler through KV-cache manager and block metadata to a replaceable attention backend and the physical KV pool, with side paths for reuse and release.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071321"/>
+      <stop offset="1" stop-color="#10233a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#61d3e3"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a78bfa"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Noto Sans SC", sans-serif; fill: #e6eef8; }
+      .title { font-size: 36px; font-weight: 700; }
+      .subtitle { font-size: 20px; fill: #9fb3c8; }
+      .step { font-size: 27px; font-weight: 750; text-anchor: middle; }
+      .body { font-size: 20px; fill: #b9c9db; text-anchor: middle; }
+      .small { font-size: 18px; fill: #c4b5fd; }
+      .box { fill: #102840; stroke: #3e607e; stroke-width: 2.5; }
+      .main { fill: none; stroke: #61d3e3; stroke-width: 4; marker-end: url(#arrow); }
+      .side { fill: none; stroke: #a78bfa; stroke-width: 3; stroke-dasharray: 9 8; marker-end: url(#arrowMuted); }
+    </style>
+  </defs>
+  <rect width="1000" height="1120" rx="28" fill="url(#bg)"/>
+  <text class="title" x="50" y="62">一次 decode step：控制面与数据面接力</text>
+  <text class="subtitle" x="50" y="98">稳定语义：block 生命周期 + 地址 metadata；可替换部分：attention backend / kernel</text>
+
+  <rect class="box" x="180" y="138" width="640" height="118" rx="18" stroke="#61d3e3"/>
+  <circle cx="222" cy="179" r="24" fill="#123d55" stroke="#61d3e3" stroke-width="2"/>
+  <text class="step" x="222" y="188">1</text>
+  <text class="step" x="500" y="181">Scheduler</text>
+  <text class="body" x="500" y="222">选择 sequences / token budget / preemption</text>
+
+  <path class="main" d="M500 256V300"/>
+  <text class="small" x="530" y="286">scheduled tokens</text>
+
+  <rect class="box" x="180" y="304" width="640" height="134" rx="18" stroke="#f5a524"/>
+  <circle cx="222" cy="349" r="24" fill="#4a3515" stroke="#f5a524" stroke-width="2"/>
+  <text class="step" x="222" y="358">2</text>
+  <text class="step" x="500" y="350">KV-cache manager</text>
+  <text class="body" x="500" y="391">命中 / 分配 / 共享 / 引用 / 回收 physical blocks</text>
+
+  <path class="main" d="M500 438V482"/>
+  <text class="small" x="530" y="468">block IDs + lengths + slots</text>
+
+  <rect class="box" x="180" y="486" width="640" height="134" rx="18" stroke="#e879f9"/>
+  <circle cx="222" cy="531" r="24" fill="#4c1d4f" stroke="#e879f9" stroke-width="2"/>
+  <text class="step" x="222" y="540">3</text>
+  <text class="step" x="500" y="532">Backend metadata</text>
+  <text class="body" x="500" y="574">block table · slot mapping · context / sequence lengths</text>
+
+  <path class="main" d="M500 620V664"/>
+  <text class="small" x="530" y="650">address contract</text>
+
+  <rect class="box" x="180" y="668" width="640" height="154" rx="18" stroke="#34d399"/>
+  <circle cx="222" cy="715" r="24" fill="#123f35" stroke="#34d399" stroke-width="2"/>
+  <text class="step" x="222" y="724">4</text>
+  <text class="step" x="500" y="713">Replaceable attention backend</text>
+  <text class="body" x="500" y="755">Triton · FlashAttention · other kernels</text>
+  <text class="body" x="500" y="790">写入新 K/V；按 block table 读取历史 K/V</text>
+
+  <path class="main" d="M500 822V866"/>
+  <text class="small" x="530" y="852">K/V reads + writes</text>
+
+  <rect class="box" x="180" y="870" width="640" height="126" rx="18" stroke="#31c7d5"/>
+  <circle cx="222" cy="914" r="24" fill="#123d55" stroke="#31c7d5" stroke-width="2"/>
+  <text class="step" x="222" y="923">5</text>
+  <text class="step" x="500" y="915">Physical KV block pool</text>
+  <text class="body" x="500" y="958">离散 blocks；block 内布局由 backend 契约解释</text>
+
+  <path class="side" d="M180 934H88V371H176"/>
+  <text class="small" x="56" y="686" transform="rotate(-90 56 686)">prefix hit / shared references</text>
+
+  <path class="side" d="M820 933H912V206H824"/>
+  <text class="small" x="944" y="665" transform="rotate(90 944 665)">finish / preempt / release</text>
+
+  <rect x="92" y="1032" width="816" height="54" rx="13" fill="#152a42" stroke="#58708a"/>
+  <text class="body" x="500" y="1067">正确性不变量：metadata、GPU 执行顺序与 block 所有权必须一致</text>
+</svg>

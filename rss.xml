@@ -5,7 +5,15 @@
         <link>https://knight46.github.io/</link>
         <description>高性能计算、GPU 系统、深度学习系统和相关研究笔记。</description>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <item>
+            <title>PagedAttention：从 KV Block Table 到现代 vLLM Attention Backend</title>
+            <link>https://knight46.github.io/blog.html?slug=PagedAttention%20KV%20Block%20Tables</link>
+            <guid>https://knight46.github.io/blog.html?slug=PagedAttention%20KV%20Block%20Tables</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description>从三层地址空间、块生命周期与一次 decode step 出发，拆解 PagedAttention 如何连接调度器、KV-cache manager、block table 和可替换的 attention backend，并给出性能模型与实现检查表。</description>
+            <category>深度学习系统</category><category>LLM Serving</category><category>PagedAttention</category><category>KV Cache</category><category>vLLM</category><category>GPU Memory</category><category>CUDA</category>
+        </item>
         <item>
             <title>Hopper DPX 指令：把动态规划的 Min/Max 递推压进 CUDA 融合操作</title>
             <link>https://knight46.github.io/blog.html?slug=Hopper%20DPX%20Dynamic%20Programming</link>

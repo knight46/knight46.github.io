@@ -1,6 +1,25 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-12-22T12:49:35.181Z",
+    "generatedAt": "2026-12-23T23:21:26.580Z",
     "blogs": [
+        {
+            "slug": "PagedAttention KV Block Tables",
+            "title": "PagedAttention：从 KV Block Table 到现代 vLLM Attention Backend",
+            "date": "2026-12-24",
+            "category": "深度学习系统",
+            "summary": "从三层地址空间、块生命周期与一次 decode step 出发，拆解 PagedAttention 如何连接调度器、KV-cache manager、block table 和可替换的 attention backend，并给出性能模型与实现检查表。",
+            "tags": [
+                "LLM Serving",
+                "PagedAttention",
+                "KV Cache",
+                "vLLM",
+                "GPU Memory",
+                "CUDA"
+            ],
+            "coverImage": "blogs/PagedAttention%20KV%20Block%20Tables/pic/pagedattention-address-translation.svg",
+            "coverInBody": true,
+            "readingMinutes": 12,
+            "content": "blogs/PagedAttention%20KV%20Block%20Tables/content.js?v=bb9472b240"
+        },
         {
             "slug": "Hopper DPX Dynamic Programming",
             "title": "Hopper DPX 指令：把动态规划的 Min/Max 递推压进 CUDA 融合操作",

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">PagedAttention logical-to-physical KV block translation</title>
+  <desc id="desc">Three sequences map logical token blocks through independent block tables to non-contiguous physical KV blocks. Hatched slots indicate tail waste.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071321"/>
+      <stop offset="1" stop-color="#10233a"/>
+    </linearGradient>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#334155"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#94a3b8" stroke-width="4"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Noto Sans SC", sans-serif; fill: #e5eef9; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 21px; fill: #9fb3c8; }
+      .head { font-size: 25px; font-weight: 700; }
+      .label { font-size: 22px; font-weight: 650; }
+      .small { font-size: 18px; fill: #b9c9db; }
+      .id { font-size: 20px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+      .panel { fill: #0b1d31; stroke: #334a63; stroke-width: 2; }
+      .chip { fill: #14283f; stroke-width: 3; }
+      .slot { fill: #19304a; stroke: #43617f; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="900" rx="28" fill="url(#bg)"/>
+  <text class="title" x="60" y="66">PagedAttention：三层 KV 地址空间</text>
+  <text class="subtitle" x="60" y="101">token position → logical block + offset → per-sequence block table → physical KV block</text>
+
+  <rect class="panel" x="50" y="130" width="1100" height="398" rx="20"/>
+  <text class="head" x="85" y="172">① Sequence 的 logical token blocks</text>
+  <text class="head" x="670" y="172">② 每个 sequence 的 block table</text>
+  <path d="M585 162H635" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <text class="label" x="84" y="238" fill="#31c7d5">Seq A</text>
+  <g transform="translate(180 204)">
+    <rect class="chip" x="0" y="0" width="112" height="58" rx="10" stroke="#31c7d5"/><text class="id" x="56" y="29">A0 · full</text>
+    <rect class="chip" x="126" y="0" width="112" height="58" rx="10" stroke="#31c7d5"/><text class="id" x="182" y="29">A1 · full</text>
+    <rect class="chip" x="252" y="0" width="112" height="58" rx="10" stroke="#31c7d5"/><text class="id" x="308" y="22">A2 · tail</text>
+    <rect x="328" y="38" width="28" height="12" rx="3" fill="url(#hatch)"/>
+  </g>
+  <g transform="translate(684 204)">
+    <rect class="chip" x="0" y="0" width="118" height="58" rx="10" stroke="#31c7d5"/><text class="id" x="59" y="29">A0 → P6</text>
+    <rect class="chip" x="132" y="0" width="118" height="58" rx="10" stroke="#31c7d5"/><text class="id" x="191" y="29">A1 → P1</text>
+    <rect class="chip" x="264" y="0" width="118" height="58" rx="10" stroke="#31c7d5"/><text class="id" x="323" y="29">A2 → P7</text>
+  </g>
+
+  <text class="label" x="84" y="348" fill="#e879f9">Seq B</text>
+  <g transform="translate(180 314)">
+    <rect class="chip" x="0" y="0" width="112" height="58" rx="10" stroke="#e879f9"/><text class="id" x="56" y="29">B0 · full</text>
+    <rect class="chip" x="126" y="0" width="112" height="58" rx="10" stroke="#e879f9"/><text class="id" x="182" y="22">B1 · tail</text>
+    <rect x="202" y="38" width="28" height="12" rx="3" fill="url(#hatch)"/>
+  </g>
+  <g transform="translate(684 314)">
+    <rect class="chip" x="0" y="0" width="118" height="58" rx="10" stroke="#e879f9"/><text class="id" x="59" y="29">B0 → P4</text>
+    <rect class="chip" x="132" y="0" width="130" height="58" rx="10" stroke="#e879f9"/><text class="id" x="197" y="29">B1 → P10</text>
+  </g>
+
+  <text class="label" x="84" y="458" fill="#f5a524">Seq C</text>
+  <g transform="translate(180 424)">
+    <rect class="chip" x="0" y="0" width="112" height="58" rx="10" stroke="#f5a524"/><text class="id" x="56" y="29">C0 · full</text>
+    <rect class="chip" x="126" y="0" width="112" height="58" rx="10" stroke="#f5a524"/><text class="id" x="182" y="29">C1 · full</text>
+    <rect class="chip" x="252" y="0" width="112" height="58" rx="10" stroke="#f5a524"/><text class="id" x="308" y="22">C2 · tail</text>
+    <rect x="328" y="38" width="28" height="12" rx="3" fill="url(#hatch)"/>
+  </g>
+  <g transform="translate(684 424)">
+    <rect class="chip" x="0" y="0" width="118" height="58" rx="10" stroke="#f5a524"/><text class="id" x="59" y="29">C0 → P2</text>
+    <rect class="chip" x="132" y="0" width="118" height="58" rx="10" stroke="#f5a524"/><text class="id" x="191" y="29">C1 → P5</text>
+    <rect class="chip" x="264" y="0" width="130" height="58" rx="10" stroke="#f5a524"/><text class="id" x="329" y="29">C2 → P11</text>
+  </g>
+
+  <path d="M600 528V563" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text class="head" x="60" y="602">③ Physical KV block pool：ID 可离散，block 内 slot 连续</text>
+  <g transform="translate(60 630)">
+    <g transform="translate(0 0)">
+      <rect class="slot" width="250" height="74" rx="12"/><text class="id" x="42" y="37">P0</text><text class="small" x="78" y="43">FREE</text>
+    </g>
+    <g transform="translate(270 0)">
+      <rect class="slot" width="250" height="74" rx="12" stroke="#31c7d5" stroke-width="4"/><text class="id" x="42" y="37">P1</text><text class="small" x="78" y="43">Seq A · A1</text>
+    </g>
+    <g transform="translate(540 0)">
+      <rect class="slot" width="250" height="74" rx="12" stroke="#f5a524" stroke-width="4"/><text class="id" x="42" y="37">P2</text><text class="small" x="78" y="43">Seq C · C0</text>
+    </g>
+    <g transform="translate(810 0)">
+      <rect class="slot" width="250" height="74" rx="12"/><text class="id" x="42" y="37">P3</text><text class="small" x="78" y="43">FREE</text>
+    </g>
+    <g transform="translate(0 92)">
+      <rect class="slot" width="250" height="74" rx="12" stroke="#e879f9" stroke-width="4"/><text class="id" x="42" y="37">P4</text><text class="small" x="78" y="43">Seq B · B0</text>
+    </g>
+    <g transform="translate(270 92)">
+      <rect class="slot" width="250" height="74" rx="12" stroke="#f5a524" stroke-width="4"/><text class="id" x="42" y="37">P5</text><text class="small" x="78" y="43">Seq C · C1</text>
+    </g>
+    <g transform="translate(540 92)">
+      <rect class="slot" width="250" height="74" rx="12" stroke="#31c7d5" stroke-width="4"/><text class="id" x="42" y="37">P6</text><text class="small" x="78" y="43">Seq A · A0</text>
+    </g>
+    <g transform="translate(810 92)">
+      <rect class="slot" width="250" height="74" rx="12" stroke="#31c7d5" stroke-width="4"/><text class="id" x="42" y="31">P7</text><text class="small" x="78" y="35">Seq A · A2</text><rect x="184" y="49" width="52" height="12" rx="3" fill="url(#hatch)"/>
+    </g>
+  </g>
+  <text class="small" x="60" y="870">颜色 = owner · 斜线 = 尾块未用 · P10 = B1 · P11 = C2</text>
+  <rect x="744" y="842" width="406" height="38" rx="10" fill="#152a42" stroke="#58708a"/>
+  <text class="small" x="764" y="868">KV block ≠ CUDA thread block ≠ GPU/OS page</text>
+</svg>
